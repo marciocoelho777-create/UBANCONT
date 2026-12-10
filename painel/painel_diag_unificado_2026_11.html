@@ -59,6 +59,10 @@ select{font-family:var(--fn);font-size:13px;padding:7px 10px;border-radius:8px;
       gap:10px;margin-bottom:16px}
 .kpi{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);
      padding:12px 14px;box-shadow:var(--shadow)}
+.kpis.duplo{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.kpis.duplo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi-tit{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--t2);
+  text-transform:uppercase;letter-spacing:.05em}
 .kpi-n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .kpi-l{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;
        font-weight:600;margin-top:2px}
@@ -324,11 +328,21 @@ function pinta(){
 
   // KPIs
   const kp = document.getElementById('kpis');
+  kp.classList.toggle('duplo', NIVEL === 'cons');
   if (NIVEL === 'cons'){
+    // Controles do consolidado (inclui os "só consolidado", que não contam por unidade).
+    const g = {ERRO:0, ALERTA:0, OK:0, INFO:0};
+    P.controles.forEach(c => { const r = res[c.codigo]; if (r) g[r.s] = (g[r.s]||0)+1; });
     let comErro = 0, comAlerta = 0, limpas = 0;
     P.ugs.forEach(u => { const s = pior(u.res);
       if (s==='ERRO') comErro++; else if (s==='ALERTA') comAlerta++; else limpas++; });
     kp.innerHTML =
+      '<div class="kpi-tit">GDF consolidado — controles</div>' +
+      card_kpi('e', g.ERRO,   'Controles com erro', 'C_ERRO') +
+      card_kpi('a', g.ALERTA, 'Controles em alerta', 'C_ALERTA') +
+      card_kpi('o', g.OK,     'Controles OK', 'C_OK') +
+      card_kpi('i', g.INFO,   'Informativos', 'C_INFO') +
+      '<div class="kpi-tit">Por unidade gestora</div>' +
       card_kpi('e', comErro,  'Unidades com erro', 'ERRO') +
       card_kpi('a', comAlerta,'Unidades com alerta', 'ALERTA') +
       card_kpi('o', limpas,   'Unidades sem apontamento', 'OK') +
@@ -350,11 +364,14 @@ function pinta(){
   // cards de controle
   const cont = document.getElementById('conteudo');
   let h = '<h2>' + esc(rotulo) + '</h2>';
-  if (FILTRO) h += '<div class="fx">Mostrando só ' + NOMEF[FILTRO] +
+  const fc = (FILTRO && FILTRO.startsWith('C_')) ? FILTRO.slice(2) : null;  // filtro dos controles
+  const fu = fc ? null : FILTRO;                                              // filtro das unidades
+  if (FILTRO) h += '<div class="fx">Mostrando só ' + (fc ? 'controles: ' : '') + NOMEF[fc || FILTRO] +
     '<button type="button" onclick="setFiltro(null)">× limpar filtro</button></div>';
   P.controles.forEach(c => {
     const r = res[c.codigo]; if (!r) return;
     if (NIVEL !== 'cons' && FILTRO && r.s !== FILTRO) return;
+    if (NIVEL === 'cons' && fc && r.s !== fc) return;
     const fora = (c.escopo === 'consolidado' && NIVEL !== 'cons');
     h += '<div class="card ' + r.s + (fora ? ' fora' : '') + '">' +
          '<div class="c-top"><span class="chip ' + r.s + '">' + r.s + '</span>' +
@@ -378,15 +395,15 @@ function pinta(){
   const lista = document.getElementById('lista');
   if (NIVEL === 'cons'){
     hl.hidden = false;
-    hl.textContent = FILTRO === 'OK' ? 'Unidades sem apontamento' : 'Unidades com apontamento';
+    hl.textContent = fu === 'OK' ? 'Unidades sem apontamento' : 'Unidades com apontamento';
     const linhas = P.ugs.map((u,i) => ({u, i, s: pior(u.res)}))
-                        .filter(x => FILTRO === 'OK' ? x.s === 'OK' : (x.s !== 'OK' && (!FILTRO || x.s === FILTRO)))
+                        .filter(x => fu === 'OK' ? x.s === 'OK' : (x.s !== 'OK' && (!fu || x.s === fu)))
                         .sort((a,b) => (a.s === b.s ? 0 : a.s === 'ERRO' ? -1 : 1));
     const ROT = {erro:'Erro', esperada:'Diferença esperada', verificar:'A verificar'};
     let t = '<table class="tbl"><thead><tr><th>Situação</th><th>UG</th><th>Nome</th>' +
             '<th>Controle</th><th>Equação com os valores</th><th>Norma / legislação</th>' +
             '<th>Classificação</th></tr></thead><tbody>';
-    if (FILTRO === 'OK'){
+    if (fu === 'OK'){
       t = '<table class="tbl"><thead><tr><th>UG</th><th>Nome</th></tr></thead><tbody>' +
           linhas.map(x => '<tr class="cli" onclick="irUG(' + x.i + ')"><td class="n">' + x.u.ug +
                           '</td><td>' + esc(x.u.nome) + '</td></tr>').join('');
@@ -444,7 +461,12 @@ function pintaCompacto(h){
     'Execução antiga guardada só com os <b>apontamentos</b> (erros e alertas): sem os controles OK e sem o ' +
     'detalhe por tipo. Para o quadro completo, escolha uma execução sem a marca "só apontamentos".';
   const kp = (cls, n, l) => '<div class="kpi ' + cls + '"><div class="kpi-n">' + n + '</div><div class="kpi-l">' + l + '</div></div>';
+  const nc = s => Object.values(h.cons || {}).filter(r => r.s === s).length;
+  document.getElementById('kpis').classList.add('duplo');
   document.getElementById('kpis').innerHTML =
+    '<div class="kpi-tit">GDF consolidado — controles</div>' +
+    kp('e', nc('ERRO'), 'Controles com erro') + kp('a', nc('ALERTA'), 'Controles em alerta') +
+    '<div class="kpi-tit">Por unidade gestora</div>' +
     kp('e', h.n_erro, 'Unidades com erro') + kp('a', h.n_alerta, 'Unidades com alerta') +
     kp('o', h.n_ugs - h.n_erro - h.n_alerta, 'Unidades sem apontamento') + kp('i', h.n_ugs, 'Unidades avaliadas');
   const cons = Object.entries(h.cons || {});
