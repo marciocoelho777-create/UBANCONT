@@ -2206,6 +2206,14 @@ function renderRun(data){
       <p>O campo <code>INCATEGORIA</code> (GND) está zerado em todos os casos. Sem esse campo, os
       registros não casam com nenhum item da Lista de Equações do Balanço Orçamentário e ficam
       fora do total publicado.</p></div>`;
+    if(achados.length===0){
+      alertEl.innerHTML=`<span class="alert-ico">${(data.bo06&&data.bo06.status==='ALERTA')?'⚠️':'✅'}</span><div>
+        <strong>${(data.bo06&&data.bo06.status==='ALERTA')?'Nenhum registro com INCATEGORIA zerada':'Nenhum registro com classificação incompleta'}</strong></div>`;
+    }
+    if(data.bo06 && data.bo06.status==='ALERTA'){
+      alertEl.querySelector('div').insertAdjacentHTML('beforeend',
+        `<p style="margin-top:8px"><strong>BO-06 em alerta — ${_brl(data.bo06.valor)}</strong>: ${data.bo06.detalhe}</p>`);
+    }
   }
 
   /* KPI row */
