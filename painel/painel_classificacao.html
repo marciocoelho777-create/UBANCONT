@@ -948,7 +948,7 @@ footer {
 /* AUTO-DATA-START */
 const MESES_FECHADOS = {"2025-01": "2025-02-06 21:31:44", "2025-02": "2025-03-07 08:50:23", "2025-03": "2025-04-07 18:36:04", "2025-04": "2025-05-06 21:00:19", "2025-05": "2025-06-06 18:30:45", "2025-06": "2025-07-06 15:37:46", "2025-07": "2025-08-06 19:46:34", "2025-08": "2025-09-05 20:04:28", "2025-09": "2025-10-07 18:44:05", "2025-10": "2025-11-05 19:58:10", "2025-11": "2025-12-05 21:10:58", "2025-12": "2026-01-14 13:23:16", "2026-01": "2026-03-14 13:18:59", "2026-02": "2026-03-14 13:19:05", "2026-03": "2026-04-10 18:14:41", "2026-04": "2026-05-07 18:18:05", "2026-05": "2026-06-08 18:11:13", "2026-06": "2026-07-05 21:01:57", "2026-07": "2026-08-06 20:01:10", "2026-08": "2026-09-04 19:46:48", "2026-09": "2026-10-06 20:40:51", "2026-10": "2026-11-06 21:48:41", "2026-11": "2026-12-07 21:51:36"};
 const CDATA = {
-  "gerado_em": "2026-12-16T14:28:44",
+  "gerado_em": "2026-12-17T04:50:26",
   "mes": 12,
   "ano": 2026,
   "por_demonstrativo": {},
@@ -961,6 +961,11 @@ const CDATA = {
     "valor": 98.94
   },
   "historico": [
+    {
+      "gerado_em": "2026-12-17T04:50:26",
+      "n": 0,
+      "por_dem": {}
+    },
     {
       "gerado_em": "2026-12-16T14:28:44",
       "n": 0,
@@ -983,11 +988,6 @@ const CDATA = {
     },
     {
       "gerado_em": "2026-12-15T14:43:45",
-      "n": 0,
-      "por_dem": {}
-    },
-    {
-      "gerado_em": "2026-12-15T04:55:37",
       "n": 0,
       "por_dem": {}
     }
@@ -1182,6 +1182,19 @@ const ORTOGRAFIA = [
 ];
 var HISTORICO_FULL = [
   {
+    "gerado_em": "2026-12-17T04:50:26",
+    "mes": 12,
+    "ano": 2026,
+    "por_demonstrativo": {},
+    "achados": [],
+    "bo06": {
+      "status": "ALERTA",
+      "titulo": "GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo",
+      "detalhe": "Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo).",
+      "valor": 98.94
+    }
+  },
+  {
     "gerado_em": "2026-12-16T14:28:44",
     "mes": 12,
     "ano": 2026,
@@ -1369,28 +1382,201 @@ var HISTORICO_FULL = [
     "por_demonstrativo": {},
     "achados": [],
     "bo06": null
-  },
-  {
-    "gerado_em": "2026-11-25T04:54:24",
-    "mes": 11,
-    "ano": 2026,
-    "por_demonstrativo": {},
-    "achados": [],
-    "bo06": null
   }
 ];
 /* AUTO-DATA-END */
 
 /* VS-PDF-START */
 var VS_PDF_DATA = {
-  "gerado_em": "2026-12-16T14:16:13",
+  "gerado_em": "2026-12-17T05:10:54",
   "mes": 12,
   "ano": 2026,
-  "achados": [],
+  "achados": [
+    {
+      "demo": "BO",
+      "rotulo": "Receita Realizada",
+      "valor_banco": 44902545744.06,
+      "valor_pdf": 44697797651.67,
+      "diferenca": 204748092.3899994,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:36",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 204748092.39,
+      "valor_banco_d1": 44697797651.67,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BO",
+      "rotulo": "Despesa Empenhada",
+      "valor_banco": 43435887499.45,
+      "valor_pdf": 42853725596.57,
+      "diferenca": 582161902.8799973,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:36",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 582161902.88,
+      "valor_banco_d1": 42853725596.57,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BO",
+      "rotulo": "Despesa Liquidada",
+      "valor_banco": 41222350905.83,
+      "valor_pdf": 40752065809.5,
+      "diferenca": 470285096.33000183,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:36",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 470285096.33,
+      "valor_banco_d1": 40752065809.5,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BO",
+      "rotulo": "Despesa Paga",
+      "valor_banco": 40494660462.24,
+      "valor_pdf": 40237711900.2,
+      "diferenca": 256948562.04000092,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:36",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 256948562.04,
+      "valor_banco_d1": 40237711900.2,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BF",
+      "rotulo": "Receita Orçamentária",
+      "valor_banco": 44902545744.06,
+      "valor_pdf": 44697797651.67,
+      "diferenca": 204748092.3899994,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:16",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 204748092.39,
+      "valor_banco_d1": 44697797651.67,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BF",
+      "rotulo": "Despesa Orçamentária (Paga)",
+      "valor_banco": 40494660462.24,
+      "valor_pdf": 40237711900.2,
+      "diferenca": 256948562.04000092,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:16",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 256948562.04,
+      "valor_banco_d1": 40237711900.2,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BF",
+      "rotulo": "Caixa Final (Exceto RPPS + RPPS + Depósitos Restituíveis)",
+      "valor_banco": 5176489440.18,
+      "valor_pdf": 5152224289.320001,
+      "diferenca": 24265150.859999657,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:16",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 24265150.86,
+      "valor_banco_d1": 5152224289.320001,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "BP",
+      "rotulo": "Ativo Total",
+      "valor_banco": 66783315844.06,
+      "valor_pdf": 66743714247.3,
+      "diferenca": 39601596.75999451,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\02 - BP   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:56",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 39601596.76,
+      "valor_banco_d1": 66743714247.299995,
+      "dif_d1": -7.62939453125e-06,
+      "explicada": true
+    },
+    {
+      "demo": "BP",
+      "rotulo": "Patrimônio Líquido",
+      "valor_banco": -148812444802.24,
+      "valor_pdf": -148585196103.01,
+      "diferenca": -227248699.22998047,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\02 - BP   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:56",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": -227248699.23,
+      "valor_banco_d1": -148585196103.00998,
+      "dif_d1": 3.0517578125e-05,
+      "explicada": true
+    },
+    {
+      "demo": "DVP",
+      "rotulo": "Resultado Patrimonial do Período",
+      "valor_banco": -16260451021.52,
+      "valor_pdf": -16031836649.25,
+      "diferenca": -228614372.27000046,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\03 - DVP   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:29",
+      "pdf_posicao": "15/12/2026 23:31:50",
+      "corte_d1": "15/12/2026 23:31:50",
+      "ajuste_posicao": -228614372.27,
+      "valor_banco_d1": -16031836649.25,
+      "dif_d1": 0.0,
+      "explicada": true
+    },
+    {
+      "demo": "DFC",
+      "rotulo": "Caixa e Equivalente de Caixa Final",
+      "valor_banco": 5176489440.18,
+      "valor_pdf": 5152224289.32,
+      "diferenca": 24265150.86000061,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\05 - DFC   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:38",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 24265150.86,
+      "valor_banco_d1": 5152224289.320001,
+      "dif_d1": 9.5367431640625e-07,
+      "explicada": true
+    },
+    {
+      "demo": "DFC",
+      "rotulo": "Transferências recebidas (1ª pág.) = receita 17x+24x+77x+97x",
+      "valor_banco": 7020660769.9,
+      "valor_pdf": 7020190769.9,
+      "diferenca": 470000.0,
+      "pdf_arquivo": "C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\05 - DFC   16 12 - pos 15 12.pdf",
+      "pdf_data": "16/12/2026 13:38",
+      "pdf_posicao": "15/12/2026 23:25:51",
+      "corte_d1": "15/12/2026 23:25:51",
+      "ajuste_posicao": 470000.0,
+      "valor_banco_d1": 7020190769.9,
+      "dif_d1": 0.0,
+      "explicada": true
+    }
+  ],
   "n_diverg": 0,
   "n_erros": 0
 };
-var VS_PDF_HIST = {"2026-09":{"gerado_em":"2026-10-07T16:13:37","mes":9,"ano":2026,"achados":[],"n_diverg":0,"n_erros":0},"2026-10":{"gerado_em":"2026-11-10T14:15:24","mes":10,"ano":2026,"achados":[],"n_diverg":0,"n_erros":0},"2026-11":{"gerado_em":"2026-12-10T14:14:57","mes":11,"ano":2026,"achados":[],"n_diverg":0,"n_explicadas":0,"n_erros":0},"2026-12":{"gerado_em":"2026-12-16T14:16:13","mes":12,"ano":2026,"achados":[],"n_diverg":0,"n_explicadas":0,"n_erros":0,"n_conferidos":13,"pdf_posicoes":{"BF":"15/12/2026 23:25:51","BP":"15/12/2026 23:25:51","DVP":"15/12/2026 23:31:50","BO":"15/12/2026 23:25:51","DFC":"15/12/2026 23:25:51","DMPL":"15/12/2026 23:25:51"}}};
+var VS_PDF_HIST = {"2026-09":{"gerado_em":"2026-10-07T16:13:37","mes":9,"ano":2026,"achados":[],"n_diverg":0,"n_erros":0},"2026-10":{"gerado_em":"2026-11-10T14:15:24","mes":10,"ano":2026,"achados":[],"n_diverg":0,"n_erros":0},"2026-11":{"gerado_em":"2026-12-10T14:14:57","mes":11,"ano":2026,"achados":[],"n_diverg":0,"n_explicadas":0,"n_erros":0},"2026-12":{"gerado_em":"2026-12-17T05:10:54","mes":12,"ano":2026,"achados":[{"demo":"BO","rotulo":"Receita Realizada","valor_banco":44902545744.06,"valor_pdf":44697797651.67,"diferenca":204748092.3899994,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:36","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":204748092.39,"valor_banco_d1":44697797651.67,"dif_d1":0.0,"explicada":true},{"demo":"BO","rotulo":"Despesa Empenhada","valor_banco":43435887499.45,"valor_pdf":42853725596.57,"diferenca":582161902.8799973,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:36","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":582161902.88,"valor_banco_d1":42853725596.57,"dif_d1":0.0,"explicada":true},{"demo":"BO","rotulo":"Despesa Liquidada","valor_banco":41222350905.83,"valor_pdf":40752065809.5,"diferenca":470285096.33000183,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:36","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":470285096.33,"valor_banco_d1":40752065809.5,"dif_d1":0.0,"explicada":true},{"demo":"BO","rotulo":"Despesa Paga","valor_banco":40494660462.24,"valor_pdf":40237711900.2,"diferenca":256948562.04000092,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\04 - BO   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:36","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":256948562.04,"valor_banco_d1":40237711900.2,"dif_d1":0.0,"explicada":true},{"demo":"BF","rotulo":"Receita Orçamentária","valor_banco":44902545744.06,"valor_pdf":44697797651.67,"diferenca":204748092.3899994,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:16","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":204748092.39,"valor_banco_d1":44697797651.67,"dif_d1":0.0,"explicada":true},{"demo":"BF","rotulo":"Despesa Orçamentária (Paga)","valor_banco":40494660462.24,"valor_pdf":40237711900.2,"diferenca":256948562.04000092,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:16","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":256948562.04,"valor_banco_d1":40237711900.2,"dif_d1":0.0,"explicada":true},{"demo":"BF","rotulo":"Caixa Final (Exceto RPPS + RPPS + Depósitos Restituíveis)","valor_banco":5176489440.18,"valor_pdf":5152224289.320001,"diferenca":24265150.859999657,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\01 - BF   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:16","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":24265150.86,"valor_banco_d1":5152224289.320001,"dif_d1":0.0,"explicada":true},{"demo":"BP","rotulo":"Ativo Total","valor_banco":66783315844.06,"valor_pdf":66743714247.3,"diferenca":39601596.75999451,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\02 - BP   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:56","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":39601596.76,"valor_banco_d1":66743714247.299995,"dif_d1":-7.62939453125e-06,"explicada":true},{"demo":"BP","rotulo":"Patrimônio Líquido","valor_banco":-148812444802.24,"valor_pdf":-148585196103.01,"diferenca":-227248699.22998047,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\02 - BP   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:56","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":-227248699.23,"valor_banco_d1":-148585196103.00998,"dif_d1":3.0517578125e-05,"explicada":true},{"demo":"DVP","rotulo":"Resultado Patrimonial do Período","valor_banco":-16260451021.52,"valor_pdf":-16031836649.25,"diferenca":-228614372.27000046,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\03 - DVP   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:29","pdf_posicao":"15/12/2026 23:31:50","corte_d1":"15/12/2026 23:31:50","ajuste_posicao":-228614372.27,"valor_banco_d1":-16031836649.25,"dif_d1":0.0,"explicada":true},{"demo":"DFC","rotulo":"Caixa e Equivalente de Caixa Final","valor_banco":5176489440.18,"valor_pdf":5152224289.32,"diferenca":24265150.86000061,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\05 - DFC   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:38","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":24265150.86,"valor_banco_d1":5152224289.320001,"dif_d1":9.5367431640625e-07,"explicada":true},{"demo":"DFC","rotulo":"Transferências recebidas (1ª pág.) = receita 17x+24x+77x+97x","valor_banco":7020660769.9,"valor_pdf":7020190769.9,"diferenca":470000.0,"pdf_arquivo":"C:\\Users\\marcio.coelho\\Desktop\\balanço 2026 gemini arquivos\\13 - DEMONSTRATIVOS CONTÁBEIS\\2026\\12 - Dezembro\\05 - DFC   16 12 - pos 15 12.pdf","pdf_data":"16/12/2026 13:38","pdf_posicao":"15/12/2026 23:25:51","corte_d1":"15/12/2026 23:25:51","ajuste_posicao":470000.0,"valor_banco_d1":7020190769.9,"dif_d1":0.0,"explicada":true}],"n_diverg":0,"n_explicadas":12,"n_erros":0,"n_conferidos":13,"pdf_posicoes":{"BF":"15/12/2026 23:25:51","BP":"15/12/2026 23:25:51","DVP":"15/12/2026 23:31:50","BO":"15/12/2026 23:25:51","DFC":"15/12/2026 23:25:51","DMPL":"15/12/2026 23:25:51"}}};
 /* VS-PDF-END */
 
 /* INTEGR-PDF-START */
