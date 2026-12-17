@@ -948,19 +948,24 @@ footer {
 /* AUTO-DATA-START */
 const MESES_FECHADOS = {"2025-01": "2025-02-06 21:31:44", "2025-02": "2025-03-07 08:50:23", "2025-03": "2025-04-07 18:36:04", "2025-04": "2025-05-06 21:00:19", "2025-05": "2025-06-06 18:30:45", "2025-06": "2025-07-06 15:37:46", "2025-07": "2025-08-06 19:46:34", "2025-08": "2025-09-05 20:04:28", "2025-09": "2025-10-07 18:44:05", "2025-10": "2025-11-05 19:58:10", "2025-11": "2025-12-05 21:10:58", "2025-12": "2026-01-14 13:23:16", "2026-01": "2026-03-14 13:18:59", "2026-02": "2026-03-14 13:19:05", "2026-03": "2026-04-10 18:14:41", "2026-04": "2026-05-07 18:18:05", "2026-05": "2026-06-08 18:11:13", "2026-06": "2026-07-05 21:01:57", "2026-07": "2026-08-06 20:01:10", "2026-08": "2026-09-04 19:46:48", "2026-09": "2026-10-06 20:40:51", "2026-10": "2026-11-06 21:48:41", "2026-11": "2026-12-07 21:51:36"};
 const CDATA = {
-  "gerado_em": "2026-12-17T04:50:26",
+  "gerado_em": "2026-12-17T13:57:50",
   "mes": 12,
   "ano": 2026,
   "por_demonstrativo": {},
   "achados": [],
   "gnd_errado": [],
   "bo06": {
-    "status": "ALERTA",
+    "status": "ERRO",
     "titulo": "GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo",
     "detalhe": "Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo).",
     "valor": 98.94
   },
   "historico": [
+    {
+      "gerado_em": "2026-12-17T13:57:50",
+      "n": 0,
+      "por_dem": {}
+    },
     {
       "gerado_em": "2026-12-17T04:50:26",
       "n": 0,
@@ -983,11 +988,6 @@ const CDATA = {
     },
     {
       "gerado_em": "2026-12-16T08:55:45",
-      "n": 0,
-      "por_dem": {}
-    },
-    {
-      "gerado_em": "2026-12-15T14:43:45",
       "n": 0,
       "por_dem": {}
     }
@@ -1182,6 +1182,19 @@ const ORTOGRAFIA = [
 ];
 var HISTORICO_FULL = [
   {
+    "gerado_em": "2026-12-17T13:57:50",
+    "mes": 12,
+    "ano": 2026,
+    "por_demonstrativo": {},
+    "achados": [],
+    "bo06": {
+      "status": "ERRO",
+      "titulo": "GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo",
+      "detalhe": "Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo).",
+      "valor": 98.94
+    }
+  },
+  {
     "gerado_em": "2026-12-17T04:50:26",
     "mes": 12,
     "ano": 2026,
@@ -1369,14 +1382,6 @@ var HISTORICO_FULL = [
   },
   {
     "gerado_em": "2026-11-26T04:55:18",
-    "mes": 11,
-    "ano": 2026,
-    "por_demonstrativo": {},
-    "achados": [],
-    "bo06": null
-  },
-  {
-    "gerado_em": "2026-11-25T15:09:19",
     "mes": 11,
     "ano": 2026,
     "por_demonstrativo": {},

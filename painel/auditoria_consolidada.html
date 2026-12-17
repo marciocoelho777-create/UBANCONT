@@ -130,7 +130,7 @@ footer{font-size:11px;color:var(--t3);text-align:center;padding:12px}
 <header class="hd">
   <div><div class="hd-title">Auditoria Consolidada — GDF</div>
   <div class="hd-sub" id="hd-comp">Dezembro/2026 · Consolidado</div></div>
-  <div class="hd-sub" id="hd-gerado">Gerado em 17/12/2026 05:21:54</div>
+  <div class="hd-sub" id="hd-gerado">Gerado em 17/12/2026 13:57:37</div>
 </header>
 <main class="wrap">
   <nav class="nav"><a href="#dem-bf">BF</a><a href="#dem-bo">BO</a><a href="#dem-bp">BP</a><a href="#dem-dfc">DFC</a><a href="#dem-dmpl">DMPL</a><a href="#dem-dvp">DVP</a><a href="#dem-bal">BAL</a><a href="#cruzamentos">CRUZAMENTOS</a></nav>
@@ -142,17 +142,17 @@ footer{font-size:11px;color:var(--t3);text-align:center;padding:12px}
   </div>
 
   <div class="kpi-row">
-    <div class="kpi" style="--kpi-stripe:var(--err);--kpi-color:var(--err)"><div class="kpi-lbl">Erros</div><div class="kpi-val" id="kpi-err">0</div></div>
-    <div class="kpi" style="--kpi-stripe:var(--wrn);--kpi-color:var(--wrn)"><div class="kpi-lbl">Alertas</div><div class="kpi-val" id="kpi-alr">2</div></div>
+    <div class="kpi" style="--kpi-stripe:var(--err);--kpi-color:var(--err)"><div class="kpi-lbl">Erros</div><div class="kpi-val" id="kpi-err">1</div></div>
+    <div class="kpi" style="--kpi-stripe:var(--wrn);--kpi-color:var(--wrn)"><div class="kpi-lbl">Alertas</div><div class="kpi-val" id="kpi-alr">1</div></div>
     <div class="kpi" style="--kpi-stripe:var(--ok);--kpi-color:var(--ok)"><div class="kpi-lbl">OK</div><div class="kpi-val" id="kpi-ok">68</div></div>
     <div class="kpi" style="--kpi-stripe:var(--inf);--kpi-color:var(--inf)"><div class="kpi-lbl">Informativos</div><div class="kpi-val" id="kpi-inf">14</div></div>
   </div>
 
   <div class="card" data-st-oculta>
-    <div class="card-hd">Resumo <span id="resultado-geral">RESULTADO GERAL: 0 erro(s), 2 alerta(s)</span></div>
+    <div class="card-hd">Resumo <span id="resultado-geral">RESULTADO GERAL: 1 erro(s), 1 alerta(s)</span></div>
     <table class="resumo">
       <thead><tr><th>Demonstrativo</th><th>OK</th><th>Alerta</th><th>Erro</th><th>Info</th></tr></thead>
-      <tbody id="resumo-body"><tr><td>Balanço Financeiro</td><td>3</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Balanço Orçamentário</td><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Balanço Patrimonial</td><td>12</td><td>0</td><td>0</td><td>3</td></tr><tr><td>Fluxo de Caixa (DFC)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Mutações do PL (DMPL)</td><td>10</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Variações Patrimoniais (DVP)</td><td>4</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Balancete Contábil</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td><strong>Cruzamentos</strong></td><td>34</td><td>1</td><td>0</td><td>9</td></tr></tbody>
+      <tbody id="resumo-body"><tr><td>Balanço Financeiro</td><td>3</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Balanço Orçamentário</td><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Balanço Patrimonial</td><td>12</td><td>0</td><td>0</td><td>3</td></tr><tr><td>Fluxo de Caixa (DFC)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Mutações do PL (DMPL)</td><td>10</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Variações Patrimoniais (DVP)</td><td>4</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Balancete Contábil</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td><strong>Cruzamentos</strong></td><td>34</td><td>0</td><td>1</td><td>9</td></tr></tbody>
     </table>
   </div>
 
@@ -160,7 +160,7 @@ footer{font-size:11px;color:var(--t3);text-align:center;padding:12px}
 
   <details class="dem" id="cruzamentos" open data-st-grupo>
     <summary>Cruzamentos entre Demonstrativos</summary>
-    <div class="dem-body"><div class="aud-list" id="cruz-body"><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X1a/X1b — Caixa Inicial/Final: BF vs DFC</strong><span>Não verificável com exatidão a partir do xlsx do BF — o relatório oficial não expõe uma linha única de Caixa 111XXXXXX (só o Saldo Anterior/Seguinte, que mistura outras contas). O BF já registra essa divergência internamente como achado BF-04.</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>X2 — DFC: Geração Líquida (I+II+III) = Var. Caixa</strong><span>Geração -283,840,101.56  Var.Caixa -283,840,101.56</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>X6 — Resultado do Exercício: DMPL = DVP</strong><span>DMPL -16,260,451,021.52  DVP -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R1a — Resultado do Exercício: BP = DVP(III)</strong><span>BP -16,260,451,021.52  DVP -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R2 — Saldo Final DMPL = PL do BP</strong><span>DMPL -148,812,444,802.24  BP -148,812,444,802.24</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R1b — Resultado do Exercício: BP = DMPL(TOTAL)</strong><span>BP -16,260,451,021.52  DMPL -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL1 — Patrimônio Social e Capital Social: BP = DMPL</strong><span>BP 42,265,528,129.69  DMPL 42,265,528,129.69</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL2 — Adiantamento p/ Futuro Aumento de Capital (AFAC): BP = DMPL</strong><span>BP 67,477,580.17  DMPL 67,477,580.17</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL3 — Reservas de Capital: BP = DMPL</strong><span>BP 11,961,938.59  DMPL 11,961,938.59</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL4 — Ajustes de Avaliação Patrimonial: BP = DMPL</strong><span>BP 584,050,541.58  DMPL 584,050,541.58</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL5 — Reservas de Lucros: BP = DMPL</strong><span>BP 19,180,972.75  DMPL 19,180,972.75</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL6 — Demais Reservas: BP = DMPL</strong><span>BP 1,781,387,639.12  DMPL 1,781,387,639.12</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL7 — Resultados Acumulados: BP = DMPL</strong><span>BP -193,542,031,604.14  DMPL -193,542,031,604.14</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R4a — Caixa: BP = DFC (Caixa Final)</strong><span>BP 5,176,489,440.18  DFC 5,176,489,440.18</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R7 — Receita Realizada: BF = BO</strong><span>BF 44,902,545,744.06  BO 44,902,545,744.06</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R8 — Despesa Paga: BF = BO</strong><span>BF 40,494,660,462.24  BO 40,494,660,462.24</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R10a — Pagamentos RPNP: BF = BO</strong><span>BF 1,079,696,269.14  BO 1,079,696,269.14</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R10b — Pagamentos RPP: BF = BO</strong><span>BF 2,287,992,759.49  BO 2,287,992,759.49</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PEND-9a — Inscrição RPNP no exercício: BF = BO</strong><span>BF 0.00  BO 0.00</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PEND-9b — Inscrição RPP no exercício: BF = BO</strong><span>BF 0.00  BO 0.00</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X3 — Receita Realizada (BO) vs VPA Total (DVP)</strong><span>BO 44,902,545,744.06  DVP(VPA) 129,351,319,949.23  Diferença -84,448,774,205.17 — esperada (regimes contábeis distintos).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X4 — Despesa Liquidada (BO) vs VPD Total (DVP)</strong><span>BO 41,222,350,905.83  DVP(VPD) 145,611,770,970.75  Diferença -104,389,420,064.92 — esperada (VPD inclui itens sem empenho).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X5 — Resultado Orçamentário (BO) vs Resultado Patrimonial (DVP)</strong><span>BO 0.00  DVP -16,260,451,021.52  Diferença 16,260,451,021.52 — esperada (regimes contábeis distintos).</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11a — Impostos/Taxas/Contrib.Melhoria: BO = DFC</strong><span>BO 25,446,543,008.53  DFC 25,446,543,008.53</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11b — Receita de Contribuições: BO = DFC</strong><span>BO 5,937,588,466.31  DFC 5,937,588,466.31</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11c — Receita Patrimonial: BO = DFC</strong><span>BO 1,195,226,644.17  DFC 1,195,226,644.17</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11d — Receita Agropecuária: BO = DFC</strong><span>BO 495.00  DFC 495.00</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11e — Receita Industrial: BO = DFC</strong><span>BO 3,028,990.69  DFC 3,028,990.69</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11f — Receita de Serviços: BO = DFC</strong><span>BO 2,354,132,701.45  DFC 2,354,132,701.45</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11h — Alienação de Bens: BO = DFC</strong><span>BO 1,498,019,160.90  DFC 1,498,019,160.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11i — Amortização de Empréstimos: BO = DFC</strong><span>BO 24,226,358.49  DFC 24,226,358.49</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11j — Operações de Crédito: BO = DFC</strong><span>BO 124,703,482.74  DFC 124,703,482.74</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11g — Transf.Recebidas: BO(Correntes+Capital) = DFC</strong><span>BO 7,020,660,769.90  DFC 7,020,660,769.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>23d — DFC: Transferências Recebidas — quadro (pág. 3) = 1ª página</strong><span>Quadro 7,020,660,769.90  1ª página 7,020,660,769.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>23e — DFC: Transferências Concedidas — quadro (pág. 3) = 1ª página</strong><span>Quadro 6,374,948,223.39  1ª página 6,374,948,223.39</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>24a — DFC: quadro por função (pág. 4) = Pessoal e Demais Despesas</strong><span>Quadro 34,625,643,710.97  1ª página 34,625,643,710.97</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>24c — DFC: quadro de juros (pág. 5) = Juros e Encargos da Dívida</strong><span>Quadro 373,267,887.01  1ª página 373,267,887.01</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>12B — Variação da Dotação = Total Alterações (Créditos Adicionais)</strong><span>Variação 7,533,142,292.00  Créditos Adicionais 7,533,142,292.00</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>13a — Balancete: Ativo+VPD = Passivo+PL+VPA</strong><span>(Ativo+VPD) 212,395,086,814.81  (Passivo+PL+VPA) 196,134,635,793.29  Diferença 16,260,451,021.52 — não avaliado como erro: o PL deste BP já inclui o Resultado do Exercício corrente, então esta identidade dupla-conta o período por construção (ver nota no código).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-5B — Passivo Anexo ajustado por RPNP</strong><span>Não implementado nesta versão — requer sub-contas do Passivo Circulante (RPNP a Liquidar x Crédito Empenhado a Liquidar) não confirmadas no plano de contas — ver nota acima.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-6 — AF-PF (Anexo p.2) = Superávit por Fonte (p.4)</strong><span>Não implementado nesta versão — quadro de Superávit por Fonte exige cadastro de fontes de recursos não usado em nenhum módulo do projeto (bp.py já documenta isso) — é um anexo novo, não uma célula.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-12A — Equação do Balanço Orçamentário (fórmula literal)</strong><span>Não implementado nesta versão — a célula já existe no BO mas usa fórmula diferente do achado interno 'Equilíbrio Orçamentário (MCASP 2.1)' — expor as duas aqui contradiria a aba de Auditoria do BO.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-13b — Controles Aprovação = Controles Execução</strong><span>Não implementado nesta versão — exigiria uma identidade contas 7XX = 8XX que o próprio bp.py descarta (só 811/812 são confiáveis, 711/712 foi uma aproximação abandonada) — sem base para reproduzir.</span></div></div><div class="aud-item" data-st="ALERTA"><span class="chip c-alr">⚠ ALERTA</span><div class="aud-txt"><strong>BO-06 — GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo</strong><span>Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo).</span></div></div></div></div>
+    <div class="dem-body"><div class="aud-list" id="cruz-body"><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X1a/X1b — Caixa Inicial/Final: BF vs DFC</strong><span>Não verificável com exatidão a partir do xlsx do BF — o relatório oficial não expõe uma linha única de Caixa 111XXXXXX (só o Saldo Anterior/Seguinte, que mistura outras contas). O BF já registra essa divergência internamente como achado BF-04.</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>X2 — DFC: Geração Líquida (I+II+III) = Var. Caixa</strong><span>Geração -283,840,101.56  Var.Caixa -283,840,101.56</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>X6 — Resultado do Exercício: DMPL = DVP</strong><span>DMPL -16,260,451,021.52  DVP -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R1a — Resultado do Exercício: BP = DVP(III)</strong><span>BP -16,260,451,021.52  DVP -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R2 — Saldo Final DMPL = PL do BP</strong><span>DMPL -148,812,444,802.24  BP -148,812,444,802.24</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R1b — Resultado do Exercício: BP = DMPL(TOTAL)</strong><span>BP -16,260,451,021.52  DMPL -16,260,451,021.52</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL1 — Patrimônio Social e Capital Social: BP = DMPL</strong><span>BP 42,265,528,129.69  DMPL 42,265,528,129.69</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL2 — Adiantamento p/ Futuro Aumento de Capital (AFAC): BP = DMPL</strong><span>BP 67,477,580.17  DMPL 67,477,580.17</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL3 — Reservas de Capital: BP = DMPL</strong><span>BP 11,961,938.59  DMPL 11,961,938.59</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL4 — Ajustes de Avaliação Patrimonial: BP = DMPL</strong><span>BP 584,050,541.58  DMPL 584,050,541.58</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL5 — Reservas de Lucros: BP = DMPL</strong><span>BP 19,180,972.75  DMPL 19,180,972.75</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL6 — Demais Reservas: BP = DMPL</strong><span>BP 1,781,387,639.12  DMPL 1,781,387,639.12</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PL7 — Resultados Acumulados: BP = DMPL</strong><span>BP -193,542,031,604.14  DMPL -193,542,031,604.14</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R4a — Caixa: BP = DFC (Caixa Final)</strong><span>BP 5,176,489,440.18  DFC 5,176,489,440.18</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R7 — Receita Realizada: BF = BO</strong><span>BF 44,902,545,744.06  BO 44,902,545,744.06</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R8 — Despesa Paga: BF = BO</strong><span>BF 40,494,660,462.24  BO 40,494,660,462.24</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R10a — Pagamentos RPNP: BF = BO</strong><span>BF 1,079,696,269.14  BO 1,079,696,269.14</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>R10b — Pagamentos RPP: BF = BO</strong><span>BF 2,287,992,759.49  BO 2,287,992,759.49</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PEND-9a — Inscrição RPNP no exercício: BF = BO</strong><span>BF 0.00  BO 0.00</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>PEND-9b — Inscrição RPP no exercício: BF = BO</strong><span>BF 0.00  BO 0.00</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X3 — Receita Realizada (BO) vs VPA Total (DVP)</strong><span>BO 44,902,545,744.06  DVP(VPA) 129,351,319,949.23  Diferença -84,448,774,205.17 — esperada (regimes contábeis distintos).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X4 — Despesa Liquidada (BO) vs VPD Total (DVP)</strong><span>BO 41,222,350,905.83  DVP(VPD) 145,611,770,970.75  Diferença -104,389,420,064.92 — esperada (VPD inclui itens sem empenho).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>X5 — Resultado Orçamentário (BO) vs Resultado Patrimonial (DVP)</strong><span>BO 0.00  DVP -16,260,451,021.52  Diferença 16,260,451,021.52 — esperada (regimes contábeis distintos).</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11a — Impostos/Taxas/Contrib.Melhoria: BO = DFC</strong><span>BO 25,446,543,008.53  DFC 25,446,543,008.53</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11b — Receita de Contribuições: BO = DFC</strong><span>BO 5,937,588,466.31  DFC 5,937,588,466.31</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11c — Receita Patrimonial: BO = DFC</strong><span>BO 1,195,226,644.17  DFC 1,195,226,644.17</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11d — Receita Agropecuária: BO = DFC</strong><span>BO 495.00  DFC 495.00</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11e — Receita Industrial: BO = DFC</strong><span>BO 3,028,990.69  DFC 3,028,990.69</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11f — Receita de Serviços: BO = DFC</strong><span>BO 2,354,132,701.45  DFC 2,354,132,701.45</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11h — Alienação de Bens: BO = DFC</strong><span>BO 1,498,019,160.90  DFC 1,498,019,160.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11i — Amortização de Empréstimos: BO = DFC</strong><span>BO 24,226,358.49  DFC 24,226,358.49</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11j — Operações de Crédito: BO = DFC</strong><span>BO 124,703,482.74  DFC 124,703,482.74</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>11g — Transf.Recebidas: BO(Correntes+Capital) = DFC</strong><span>BO 7,020,660,769.90  DFC 7,020,660,769.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>23d — DFC: Transferências Recebidas — quadro (pág. 3) = 1ª página</strong><span>Quadro 7,020,660,769.90  1ª página 7,020,660,769.90</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>23e — DFC: Transferências Concedidas — quadro (pág. 3) = 1ª página</strong><span>Quadro 6,374,948,223.39  1ª página 6,374,948,223.39</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>24a — DFC: quadro por função (pág. 4) = Pessoal e Demais Despesas</strong><span>Quadro 34,625,643,710.97  1ª página 34,625,643,710.97</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>24c — DFC: quadro de juros (pág. 5) = Juros e Encargos da Dívida</strong><span>Quadro 373,267,887.01  1ª página 373,267,887.01</span></div></div><div class="aud-item" data-st="OK"><span class="chip c-ok">✔ OK</span><div class="aud-txt"><strong>12B — Variação da Dotação = Total Alterações (Créditos Adicionais)</strong><span>Variação 7,533,142,292.00  Créditos Adicionais 7,533,142,292.00</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>13a — Balancete: Ativo+VPD = Passivo+PL+VPA</strong><span>(Ativo+VPD) 212,395,086,814.81  (Passivo+PL+VPA) 196,134,635,793.29  Diferença 16,260,451,021.52 — não avaliado como erro: o PL deste BP já inclui o Resultado do Exercício corrente, então esta identidade dupla-conta o período por construção (ver nota no código).</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-5B — Passivo Anexo ajustado por RPNP</strong><span>Não implementado nesta versão — requer sub-contas do Passivo Circulante (RPNP a Liquidar x Crédito Empenhado a Liquidar) não confirmadas no plano de contas — ver nota acima.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-6 — AF-PF (Anexo p.2) = Superávit por Fonte (p.4)</strong><span>Não implementado nesta versão — quadro de Superávit por Fonte exige cadastro de fontes de recursos não usado em nenhum módulo do projeto (bp.py já documenta isso) — é um anexo novo, não uma célula.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-12A — Equação do Balanço Orçamentário (fórmula literal)</strong><span>Não implementado nesta versão — a célula já existe no BO mas usa fórmula diferente do achado interno 'Equilíbrio Orçamentário (MCASP 2.1)' — expor as duas aqui contradiria a aba de Auditoria do BO.</span></div></div><div class="aud-item" data-st="INFO"><span class="chip c-inf">ℹ INFO</span><div class="aud-txt"><strong>PEND-13b — Controles Aprovação = Controles Execução</strong><span>Não implementado nesta versão — exigiria uma identidade contas 7XX = 8XX que o próprio bp.py descarta (só 811/812 são confiáveis, 711/712 foi uma aproximação abandonada) — sem base para reproduzir.</span></div></div><div class="aud-item" data-st="ERRO"><span class="chip c-err">✘ ERRO</span><div class="aud-txt"><strong>BO-06 — GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo</strong><span>Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo).</span></div></div></div></div>
   </details>
 
   <footer>Auditoria Consolidada — gerado automaticamente por auditoria_consolidada.py, sem consulta ao Oracle (lê os .xlsx já gerados por mestre.py/bo.py/bp.py/dfc.py/dmpl.py/dvp.py).</footer>
@@ -170,6 +170,358 @@ const CHIP_CLASS = {"OK": "c-ok", "ERRO": "c-err", "ALERTA": "c-alr", "INFO": "c
 const ICONES = {"OK": "✔", "ERRO": "✘", "ALERTA": "⚠", "INFO": "ℹ"};
 const MESES = ["", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 var HISTORICO_FULL = [
+  {
+    "gerado_em": "2026-12-17T13:57:37",
+    "mes": 12,
+    "ano": 2026,
+    "totais": {
+      "OK": 68,
+      "ALERTA": 1,
+      "ERRO": 1,
+      "INFO": 14
+    },
+    "resumo": [
+      {
+        "chave": "bf",
+        "rotulo": "Balanço Financeiro",
+        "ausente": false,
+        "OK": 3,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 0
+      },
+      {
+        "chave": "bo",
+        "rotulo": "Balanço Orçamentário",
+        "ausente": false,
+        "OK": 4,
+        "ALERTA": 1,
+        "ERRO": 0,
+        "INFO": 0
+      },
+      {
+        "chave": "bp",
+        "rotulo": "Balanço Patrimonial",
+        "ausente": false,
+        "OK": 12,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 3
+      },
+      {
+        "chave": "dfc",
+        "rotulo": "Fluxo de Caixa (DFC)",
+        "ausente": false,
+        "OK": 0,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 0
+      },
+      {
+        "chave": "dmpl",
+        "rotulo": "Mutações do PL (DMPL)",
+        "ausente": false,
+        "OK": 10,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 1
+      },
+      {
+        "chave": "dvp",
+        "rotulo": "Variações Patrimoniais (DVP)",
+        "ausente": false,
+        "OK": 4,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 1
+      },
+      {
+        "chave": "bal",
+        "rotulo": "Balancete Contábil",
+        "ausente": false,
+        "OK": 1,
+        "ALERTA": 0,
+        "ERRO": 0,
+        "INFO": 0
+      },
+      {
+        "chave": "cruzamentos",
+        "rotulo": "Cruzamentos",
+        "ausente": false,
+        "OK": 34,
+        "ALERTA": 0,
+        "ERRO": 1,
+        "INFO": 9
+      }
+    ],
+    "achados_x": [
+      {
+        "codigo": "X1a/X1b",
+        "status": "INFO",
+        "titulo": "Caixa Inicial/Final: BF vs DFC",
+        "detalhe": "Não verificável com exatidão a partir do xlsx do BF — o relatório oficial não expõe uma linha única de Caixa 111XXXXXX (só o Saldo Anterior/Seguinte, que mistura outras contas). O BF já registra essa divergência internamente como achado BF-04."
+      },
+      {
+        "codigo": "X2",
+        "status": "OK",
+        "titulo": "DFC: Geração Líquida (I+II+III) = Var. Caixa",
+        "detalhe": "Geração -283,840,101.56  Var.Caixa -283,840,101.56"
+      },
+      {
+        "codigo": "X6",
+        "status": "OK",
+        "titulo": "Resultado do Exercício: DMPL = DVP",
+        "detalhe": "DMPL -16,260,451,021.52  DVP -16,260,451,021.52"
+      },
+      {
+        "codigo": "R1a",
+        "status": "OK",
+        "titulo": "Resultado do Exercício: BP = DVP(III)",
+        "detalhe": "BP -16,260,451,021.52  DVP -16,260,451,021.52"
+      },
+      {
+        "codigo": "R2",
+        "status": "OK",
+        "titulo": "Saldo Final DMPL = PL do BP",
+        "detalhe": "DMPL -148,812,444,802.24  BP -148,812,444,802.24"
+      },
+      {
+        "codigo": "R1b",
+        "status": "OK",
+        "titulo": "Resultado do Exercício: BP = DMPL(TOTAL)",
+        "detalhe": "BP -16,260,451,021.52  DMPL -16,260,451,021.52"
+      },
+      {
+        "codigo": "PL1",
+        "status": "OK",
+        "titulo": "Patrimônio Social e Capital Social: BP = DMPL",
+        "detalhe": "BP 42,265,528,129.69  DMPL 42,265,528,129.69"
+      },
+      {
+        "codigo": "PL2",
+        "status": "OK",
+        "titulo": "Adiantamento p/ Futuro Aumento de Capital (AFAC): BP = DMPL",
+        "detalhe": "BP 67,477,580.17  DMPL 67,477,580.17"
+      },
+      {
+        "codigo": "PL3",
+        "status": "OK",
+        "titulo": "Reservas de Capital: BP = DMPL",
+        "detalhe": "BP 11,961,938.59  DMPL 11,961,938.59"
+      },
+      {
+        "codigo": "PL4",
+        "status": "OK",
+        "titulo": "Ajustes de Avaliação Patrimonial: BP = DMPL",
+        "detalhe": "BP 584,050,541.58  DMPL 584,050,541.58"
+      },
+      {
+        "codigo": "PL5",
+        "status": "OK",
+        "titulo": "Reservas de Lucros: BP = DMPL",
+        "detalhe": "BP 19,180,972.75  DMPL 19,180,972.75"
+      },
+      {
+        "codigo": "PL6",
+        "status": "OK",
+        "titulo": "Demais Reservas: BP = DMPL",
+        "detalhe": "BP 1,781,387,639.12  DMPL 1,781,387,639.12"
+      },
+      {
+        "codigo": "PL7",
+        "status": "OK",
+        "titulo": "Resultados Acumulados: BP = DMPL",
+        "detalhe": "BP -193,542,031,604.14  DMPL -193,542,031,604.14"
+      },
+      {
+        "codigo": "R4a",
+        "status": "OK",
+        "titulo": "Caixa: BP = DFC (Caixa Final)",
+        "detalhe": "BP 5,176,489,440.18  DFC 5,176,489,440.18"
+      },
+      {
+        "codigo": "R7",
+        "status": "OK",
+        "titulo": "Receita Realizada: BF = BO",
+        "detalhe": "BF 44,902,545,744.06  BO 44,902,545,744.06"
+      },
+      {
+        "codigo": "R8",
+        "status": "OK",
+        "titulo": "Despesa Paga: BF = BO",
+        "detalhe": "BF 40,494,660,462.24  BO 40,494,660,462.24"
+      },
+      {
+        "codigo": "R10a",
+        "status": "OK",
+        "titulo": "Pagamentos RPNP: BF = BO",
+        "detalhe": "BF 1,079,696,269.14  BO 1,079,696,269.14"
+      },
+      {
+        "codigo": "R10b",
+        "status": "OK",
+        "titulo": "Pagamentos RPP: BF = BO",
+        "detalhe": "BF 2,287,992,759.49  BO 2,287,992,759.49"
+      },
+      {
+        "codigo": "PEND-9a",
+        "status": "OK",
+        "titulo": "Inscrição RPNP no exercício: BF = BO",
+        "detalhe": "BF 0.00  BO 0.00"
+      },
+      {
+        "codigo": "PEND-9b",
+        "status": "OK",
+        "titulo": "Inscrição RPP no exercício: BF = BO",
+        "detalhe": "BF 0.00  BO 0.00"
+      },
+      {
+        "codigo": "X3",
+        "status": "INFO",
+        "titulo": "Receita Realizada (BO) vs VPA Total (DVP)",
+        "detalhe": "BO 44,902,545,744.06  DVP(VPA) 129,351,319,949.23  Diferença -84,448,774,205.17 — esperada (regimes contábeis distintos)."
+      },
+      {
+        "codigo": "X4",
+        "status": "INFO",
+        "titulo": "Despesa Liquidada (BO) vs VPD Total (DVP)",
+        "detalhe": "BO 41,222,350,905.83  DVP(VPD) 145,611,770,970.75  Diferença -104,389,420,064.92 — esperada (VPD inclui itens sem empenho)."
+      },
+      {
+        "codigo": "X5",
+        "status": "INFO",
+        "titulo": "Resultado Orçamentário (BO) vs Resultado Patrimonial (DVP)",
+        "detalhe": "BO 0.00  DVP -16,260,451,021.52  Diferença 16,260,451,021.52 — esperada (regimes contábeis distintos)."
+      },
+      {
+        "codigo": "11a",
+        "status": "OK",
+        "titulo": "Impostos/Taxas/Contrib.Melhoria: BO = DFC",
+        "detalhe": "BO 25,446,543,008.53  DFC 25,446,543,008.53"
+      },
+      {
+        "codigo": "11b",
+        "status": "OK",
+        "titulo": "Receita de Contribuições: BO = DFC",
+        "detalhe": "BO 5,937,588,466.31  DFC 5,937,588,466.31"
+      },
+      {
+        "codigo": "11c",
+        "status": "OK",
+        "titulo": "Receita Patrimonial: BO = DFC",
+        "detalhe": "BO 1,195,226,644.17  DFC 1,195,226,644.17"
+      },
+      {
+        "codigo": "11d",
+        "status": "OK",
+        "titulo": "Receita Agropecuária: BO = DFC",
+        "detalhe": "BO 495.00  DFC 495.00"
+      },
+      {
+        "codigo": "11e",
+        "status": "OK",
+        "titulo": "Receita Industrial: BO = DFC",
+        "detalhe": "BO 3,028,990.69  DFC 3,028,990.69"
+      },
+      {
+        "codigo": "11f",
+        "status": "OK",
+        "titulo": "Receita de Serviços: BO = DFC",
+        "detalhe": "BO 2,354,132,701.45  DFC 2,354,132,701.45"
+      },
+      {
+        "codigo": "11h",
+        "status": "OK",
+        "titulo": "Alienação de Bens: BO = DFC",
+        "detalhe": "BO 1,498,019,160.90  DFC 1,498,019,160.90"
+      },
+      {
+        "codigo": "11i",
+        "status": "OK",
+        "titulo": "Amortização de Empréstimos: BO = DFC",
+        "detalhe": "BO 24,226,358.49  DFC 24,226,358.49"
+      },
+      {
+        "codigo": "11j",
+        "status": "OK",
+        "titulo": "Operações de Crédito: BO = DFC",
+        "detalhe": "BO 124,703,482.74  DFC 124,703,482.74"
+      },
+      {
+        "codigo": "11g",
+        "status": "OK",
+        "titulo": "Transf.Recebidas: BO(Correntes+Capital) = DFC",
+        "detalhe": "BO 7,020,660,769.90  DFC 7,020,660,769.90"
+      },
+      {
+        "codigo": "23d",
+        "status": "OK",
+        "titulo": "DFC: Transferências Recebidas — quadro (pág. 3) = 1ª página",
+        "detalhe": "Quadro 7,020,660,769.90  1ª página 7,020,660,769.90"
+      },
+      {
+        "codigo": "23e",
+        "status": "OK",
+        "titulo": "DFC: Transferências Concedidas — quadro (pág. 3) = 1ª página",
+        "detalhe": "Quadro 6,374,948,223.39  1ª página 6,374,948,223.39"
+      },
+      {
+        "codigo": "24a",
+        "status": "OK",
+        "titulo": "DFC: quadro por função (pág. 4) = Pessoal e Demais Despesas",
+        "detalhe": "Quadro 34,625,643,710.97  1ª página 34,625,643,710.97"
+      },
+      {
+        "codigo": "24c",
+        "status": "OK",
+        "titulo": "DFC: quadro de juros (pág. 5) = Juros e Encargos da Dívida",
+        "detalhe": "Quadro 373,267,887.01  1ª página 373,267,887.01"
+      },
+      {
+        "codigo": "12B",
+        "status": "OK",
+        "titulo": "Variação da Dotação = Total Alterações (Créditos Adicionais)",
+        "detalhe": "Variação 7,533,142,292.00  Créditos Adicionais 7,533,142,292.00"
+      },
+      {
+        "codigo": "13a",
+        "status": "INFO",
+        "titulo": "Balancete: Ativo+VPD = Passivo+PL+VPA",
+        "detalhe": "(Ativo+VPD) 212,395,086,814.81  (Passivo+PL+VPA) 196,134,635,793.29  Diferença 16,260,451,021.52 — não avaliado como erro: o PL deste BP já inclui o Resultado do Exercício corrente, então esta identidade dupla-conta o período por construção (ver nota no código)."
+      },
+      {
+        "codigo": "PEND-5B",
+        "status": "INFO",
+        "titulo": "Passivo Anexo ajustado por RPNP",
+        "detalhe": "Não implementado nesta versão — requer sub-contas do Passivo Circulante (RPNP a Liquidar x Crédito Empenhado a Liquidar) não confirmadas no plano de contas — ver nota acima."
+      },
+      {
+        "codigo": "PEND-6",
+        "status": "INFO",
+        "titulo": "AF-PF (Anexo p.2) = Superávit por Fonte (p.4)",
+        "detalhe": "Não implementado nesta versão — quadro de Superávit por Fonte exige cadastro de fontes de recursos não usado em nenhum módulo do projeto (bp.py já documenta isso) — é um anexo novo, não uma célula."
+      },
+      {
+        "codigo": "PEND-12A",
+        "status": "INFO",
+        "titulo": "Equação do Balanço Orçamentário (fórmula literal)",
+        "detalhe": "Não implementado nesta versão — a célula já existe no BO mas usa fórmula diferente do achado interno 'Equilíbrio Orçamentário (MCASP 2.1)' — expor as duas aqui contradiria a aba de Auditoria do BO."
+      },
+      {
+        "codigo": "PEND-13b",
+        "status": "INFO",
+        "titulo": "Controles Aprovação = Controles Execução",
+        "detalhe": "Não implementado nesta versão — exigiria uma identidade contas 7XX = 8XX que o próprio bp.py descarta (só 811/812 são confiáveis, 711/712 foi uma aproximação abandonada) — sem base para reproduzir."
+      },
+      {
+        "codigo": "BO-06",
+        "status": "ERRO",
+        "titulo": "GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo",
+        "detalhe": "Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo)."
+      }
+    ],
+    "secoes_gz": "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"
+  },
   {
     "gerado_em": "2026-12-17T05:21:54",
     "mes": 12,
@@ -2959,8 +3311,7 @@ var HISTORICO_FULL = [
         "titulo": "Controles Aprovação = Controles Execução",
         "detalhe": "Não implementado nesta versão — exigiria uma identidade contas 7XX = 8XX que o próprio bp.py descarta (só 811/812 são confiáveis, 711/712 foi uma aproximação abandonada) — sem base para reproduzir."
       }
-    ],
-    "secoes_gz": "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"
+    ]
   },
   {
     "gerado_em": "2026-12-12T06:23:25",
@@ -8111,351 +8462,6 @@ var HISTORICO_FULL = [
         "status": "INFO",
         "titulo": "Balancete: Ativo+VPD = Passivo+PL+VPA",
         "detalhe": "(Ativo+VPD) 222,517,131,043.23  (Passivo+PL+VPA) 222,477,071,823.82  Diferença 40,059,219.41 — não avaliado como erro: o PL deste BP já inclui o Resultado do Exercício corrente, então esta identidade dupla-conta o período por construção (ver nota no código)."
-      },
-      {
-        "codigo": "PEND-5B",
-        "status": "INFO",
-        "titulo": "Passivo Anexo ajustado por RPNP",
-        "detalhe": "Não implementado nesta versão — requer sub-contas do Passivo Circulante (RPNP a Liquidar x Crédito Empenhado a Liquidar) não confirmadas no plano de contas — ver nota acima."
-      },
-      {
-        "codigo": "PEND-6",
-        "status": "INFO",
-        "titulo": "AF-PF (Anexo p.2) = Superávit por Fonte (p.4)",
-        "detalhe": "Não implementado nesta versão — quadro de Superávit por Fonte exige cadastro de fontes de recursos não usado em nenhum módulo do projeto (bp.py já documenta isso) — é um anexo novo, não uma célula."
-      },
-      {
-        "codigo": "PEND-12A",
-        "status": "INFO",
-        "titulo": "Equação do Balanço Orçamentário (fórmula literal)",
-        "detalhe": "Não implementado nesta versão — a célula já existe no BO mas usa fórmula diferente do achado interno 'Equilíbrio Orçamentário (MCASP 2.1)' — expor as duas aqui contradiria a aba de Auditoria do BO."
-      },
-      {
-        "codigo": "PEND-13b",
-        "status": "INFO",
-        "titulo": "Controles Aprovação = Controles Execução",
-        "detalhe": "Não implementado nesta versão — exigiria uma identidade contas 7XX = 8XX que o próprio bp.py descarta (só 811/812 são confiáveis, 711/712 foi uma aproximação abandonada) — sem base para reproduzir."
-      }
-    ]
-  },
-  {
-    "gerado_em": "2026-11-24T05:15:29",
-    "mes": 11,
-    "ano": 2026,
-    "totais": {
-      "OK": 69,
-      "ALERTA": 0,
-      "ERRO": 0,
-      "INFO": 14
-    },
-    "resumo": [
-      {
-        "chave": "bf",
-        "rotulo": "Balanço Financeiro",
-        "ausente": false,
-        "OK": 3,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 0
-      },
-      {
-        "chave": "bo",
-        "rotulo": "Balanço Orçamentário",
-        "ausente": false,
-        "OK": 5,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 0
-      },
-      {
-        "chave": "bp",
-        "rotulo": "Balanço Patrimonial",
-        "ausente": false,
-        "OK": 12,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 3
-      },
-      {
-        "chave": "dfc",
-        "rotulo": "Fluxo de Caixa (DFC)",
-        "ausente": false,
-        "OK": 0,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 0
-      },
-      {
-        "chave": "dmpl",
-        "rotulo": "Mutações do PL (DMPL)",
-        "ausente": false,
-        "OK": 10,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 1
-      },
-      {
-        "chave": "dvp",
-        "rotulo": "Variações Patrimoniais (DVP)",
-        "ausente": false,
-        "OK": 4,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 1
-      },
-      {
-        "chave": "bal",
-        "rotulo": "Balancete Contábil",
-        "ausente": false,
-        "OK": 1,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 0
-      },
-      {
-        "chave": "cruzamentos",
-        "rotulo": "Cruzamentos",
-        "ausente": false,
-        "OK": 34,
-        "ALERTA": 0,
-        "ERRO": 0,
-        "INFO": 9
-      }
-    ],
-    "achados_x": [
-      {
-        "codigo": "X1a/X1b",
-        "status": "INFO",
-        "titulo": "Caixa Inicial/Final: BF vs DFC",
-        "detalhe": "Não verificável com exatidão a partir do xlsx do BF — o relatório oficial não expõe uma linha única de Caixa 111XXXXXX (só o Saldo Anterior/Seguinte, que mistura outras contas). O BF já registra essa divergência internamente como achado BF-04."
-      },
-      {
-        "codigo": "X2",
-        "status": "OK",
-        "titulo": "DFC: Geração Líquida (I+II+III) = Var. Caixa",
-        "detalhe": "Geração 145,905,436.99  Var.Caixa 145,905,436.99"
-      },
-      {
-        "codigo": "X6",
-        "status": "OK",
-        "titulo": "Resultado do Exercício: DMPL = DVP",
-        "detalhe": "DMPL -584,703,244.43  DVP -584,703,244.43"
-      },
-      {
-        "codigo": "R1a",
-        "status": "OK",
-        "titulo": "Resultado do Exercício: BP = DVP(III)",
-        "detalhe": "BP -584,703,244.43  DVP -584,703,244.43"
-      },
-      {
-        "codigo": "R2",
-        "status": "OK",
-        "titulo": "Saldo Final DMPL = PL do BP",
-        "detalhe": "DMPL -132,170,504,975.95  BP -132,170,504,975.95"
-      },
-      {
-        "codigo": "R1b",
-        "status": "OK",
-        "titulo": "Resultado do Exercício: BP = DMPL(TOTAL)",
-        "detalhe": "BP -584,703,244.43  DMPL -584,703,244.43"
-      },
-      {
-        "codigo": "PL1",
-        "status": "OK",
-        "titulo": "Patrimônio Social e Capital Social: BP = DMPL",
-        "detalhe": "BP 42,265,528,129.69  DMPL 42,265,528,129.69"
-      },
-      {
-        "codigo": "PL2",
-        "status": "OK",
-        "titulo": "Adiantamento p/ Futuro Aumento de Capital (AFAC): BP = DMPL",
-        "detalhe": "BP 58,567,957.37  DMPL 58,567,957.37"
-      },
-      {
-        "codigo": "PL3",
-        "status": "OK",
-        "titulo": "Reservas de Capital: BP = DMPL",
-        "detalhe": "BP 11,961,938.59  DMPL 11,961,938.59"
-      },
-      {
-        "codigo": "PL4",
-        "status": "OK",
-        "titulo": "Ajustes de Avaliação Patrimonial: BP = DMPL",
-        "detalhe": "BP 584,104,968.24  DMPL 584,104,968.24"
-      },
-      {
-        "codigo": "PL5",
-        "status": "OK",
-        "titulo": "Reservas de Lucros: BP = DMPL",
-        "detalhe": "BP 19,180,972.75  DMPL 19,180,972.75"
-      },
-      {
-        "codigo": "PL6",
-        "status": "OK",
-        "titulo": "Demais Reservas: BP = DMPL",
-        "detalhe": "BP 1,781,387,639.12  DMPL 1,781,387,639.12"
-      },
-      {
-        "codigo": "PL7",
-        "status": "OK",
-        "titulo": "Resultados Acumulados: BP = DMPL",
-        "detalhe": "BP -176,891,236,581.71  DMPL -176,891,236,581.71"
-      },
-      {
-        "codigo": "R4a",
-        "status": "OK",
-        "titulo": "Caixa: BP = DFC (Caixa Final)",
-        "detalhe": "BP 5,606,234,978.73  DFC 5,606,234,978.73"
-      },
-      {
-        "codigo": "R7",
-        "status": "OK",
-        "titulo": "Receita Realizada: BF = BO",
-        "detalhe": "BF 41,296,969,960.22  BO 41,296,969,960.22"
-      },
-      {
-        "codigo": "R8",
-        "status": "OK",
-        "titulo": "Despesa Paga: BF = BO",
-        "detalhe": "BF 36,486,406,766.03  BO 36,486,406,766.03"
-      },
-      {
-        "codigo": "R10a",
-        "status": "OK",
-        "titulo": "Pagamentos RPNP: BF = BO",
-        "detalhe": "BF 1,079,183,013.39  BO 1,079,183,013.39"
-      },
-      {
-        "codigo": "R10b",
-        "status": "OK",
-        "titulo": "Pagamentos RPP: BF = BO",
-        "detalhe": "BF 2,287,990,558.05  BO 2,287,990,558.05"
-      },
-      {
-        "codigo": "PEND-9a",
-        "status": "OK",
-        "titulo": "Inscrição RPNP no exercício: BF = BO",
-        "detalhe": "BF 0.00  BO 0.00"
-      },
-      {
-        "codigo": "PEND-9b",
-        "status": "OK",
-        "titulo": "Inscrição RPP no exercício: BF = BO",
-        "detalhe": "BF 0.00  BO 0.00"
-      },
-      {
-        "codigo": "X3",
-        "status": "INFO",
-        "titulo": "Receita Realizada (BO) vs VPA Total (DVP)",
-        "detalhe": "BO 41,296,969,960.22  DVP(VPA) 137,564,046,746.38  Diferença -96,267,076,786.16 — esperada (regimes contábeis distintos)."
-      },
-      {
-        "codigo": "X4",
-        "status": "INFO",
-        "titulo": "Despesa Liquidada (BO) vs VPD Total (DVP)",
-        "detalhe": "BO 36,884,271,796.76  DVP(VPD) 138,148,749,990.81  Diferença -101,264,478,194.05 — esperada (VPD inclui itens sem empenho)."
-      },
-      {
-        "codigo": "X5",
-        "status": "INFO",
-        "titulo": "Resultado Orçamentário (BO) vs Resultado Patrimonial (DVP)",
-        "detalhe": "BO 0.00  DVP -584,703,244.43  Diferença 584,703,244.43 — esperada (regimes contábeis distintos)."
-      },
-      {
-        "codigo": "11a",
-        "status": "OK",
-        "titulo": "Impostos/Taxas/Contrib.Melhoria: BO = DFC",
-        "detalhe": "BO 23,180,474,604.38  DFC 23,180,474,604.38"
-      },
-      {
-        "codigo": "11b",
-        "status": "OK",
-        "titulo": "Receita de Contribuições: BO = DFC",
-        "detalhe": "BO 5,441,481,313.08  DFC 5,441,481,313.08"
-      },
-      {
-        "codigo": "11c",
-        "status": "OK",
-        "titulo": "Receita Patrimonial: BO = DFC",
-        "detalhe": "BO 1,099,095,251.69  DFC 1,099,095,251.69"
-      },
-      {
-        "codigo": "11d",
-        "status": "OK",
-        "titulo": "Receita Agropecuária: BO = DFC",
-        "detalhe": "BO 495.00  DFC 495.00"
-      },
-      {
-        "codigo": "11e",
-        "status": "OK",
-        "titulo": "Receita Industrial: BO = DFC",
-        "detalhe": "BO 2,865,410.72  DFC 2,865,410.72"
-      },
-      {
-        "codigo": "11f",
-        "status": "OK",
-        "titulo": "Receita de Serviços: BO = DFC",
-        "detalhe": "BO 2,160,479,016.27  DFC 2,160,479,016.27"
-      },
-      {
-        "codigo": "11h",
-        "status": "OK",
-        "titulo": "Alienação de Bens: BO = DFC",
-        "detalhe": "BO 1,503,975,002.92  DFC 1,503,975,002.92"
-      },
-      {
-        "codigo": "11i",
-        "status": "OK",
-        "titulo": "Amortização de Empréstimos: BO = DFC",
-        "detalhe": "BO 23,128,904.10  DFC 23,128,904.10"
-      },
-      {
-        "codigo": "11j",
-        "status": "OK",
-        "titulo": "Operações de Crédito: BO = DFC",
-        "detalhe": "BO 119,550,823.59  DFC 119,550,823.59"
-      },
-      {
-        "codigo": "11g",
-        "status": "OK",
-        "titulo": "Transf.Recebidas: BO(Correntes+Capital) = DFC",
-        "detalhe": "BO 6,576,234,485.43  DFC 6,576,234,485.43"
-      },
-      {
-        "codigo": "23d",
-        "status": "OK",
-        "titulo": "DFC: Transferências Recebidas — quadro (pág. 3) = 1ª página",
-        "detalhe": "Quadro 6,576,234,485.43  1ª página 6,576,234,485.43"
-      },
-      {
-        "codigo": "23e",
-        "status": "OK",
-        "titulo": "DFC: Transferências Concedidas — quadro (pág. 3) = 1ª página",
-        "detalhe": "Quadro 5,851,201,827.20  1ª página 5,851,201,827.20"
-      },
-      {
-        "codigo": "24a",
-        "status": "OK",
-        "titulo": "DFC: quadro por função (pág. 4) = Pessoal e Demais Despesas",
-        "detalhe": "Quadro 31,349,714,156.12  1ª página 31,349,714,156.12"
-      },
-      {
-        "codigo": "24c",
-        "status": "OK",
-        "titulo": "DFC: quadro de juros (pág. 5) = Juros e Encargos da Dívida",
-        "detalhe": "Quadro 356,701,672.69  1ª página 356,701,672.69"
-      },
-      {
-        "codigo": "12B",
-        "status": "OK",
-        "titulo": "Variação da Dotação = Total Alterações (Créditos Adicionais)",
-        "detalhe": "Variação 6,254,773,187.00  Créditos Adicionais 6,254,773,187.00"
-      },
-      {
-        "codigo": "13a",
-        "status": "INFO",
-        "titulo": "Balancete: Ativo+VPD = Passivo+PL+VPA",
-        "detalhe": "(Ativo+VPD) 221,758,952,863.05  (Passivo+PL+VPA) 221,174,249,618.62  Diferença 584,703,244.43 — não avaliado como erro: o PL deste BP já inclui o Resultado do Exercício corrente, então esta identidade dupla-conta o período por construção (ver nota no código)."
       },
       {
         "codigo": "PEND-5B",
