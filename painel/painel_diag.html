@@ -509,30 +509,43 @@ footer{text-align:center;padding:14px;font-size:11px;color:var(--t3);border-top:
 /* AUTO-DATA-START */
 const MESES_FECHADOS = {"2025-01": "2025-02-06 21:31:44", "2025-02": "2025-03-07 08:50:23", "2025-03": "2025-04-07 18:36:04", "2025-04": "2025-05-06 21:00:19", "2025-05": "2025-06-06 18:30:45", "2025-06": "2025-07-06 15:37:46", "2025-07": "2025-08-06 19:46:34", "2025-08": "2025-09-05 20:04:28", "2025-09": "2025-10-07 18:44:05", "2025-10": "2025-11-05 19:58:10", "2025-11": "2025-12-05 21:10:58", "2025-12": "2026-01-14 13:23:16", "2026-01": "2026-03-14 13:18:59", "2026-02": "2026-03-14 13:19:05", "2026-03": "2026-04-10 18:14:41", "2026-04": "2026-05-07 18:18:05", "2026-05": "2026-06-08 18:11:13", "2026-06": "2026-07-05 21:01:57", "2026-07": "2026-08-06 20:01:10", "2026-08": "2026-09-04 19:46:48", "2026-09": "2026-10-06 20:40:51", "2026-10": "2026-11-06 21:48:41", "2026-11": "2026-12-07 21:51:36"};
 const META = {
-  "gerado_em": "2026-12-17T14:14:18",
+  "gerado_em": "2026-12-18T04:55:11",
   "mes": 12,
   "ano": 2026,
   "escopo": "Consolidado",
   "totais": {
     "ERRO": 1,
-    "ALERTA": 1,
-    "OK": 30,
+    "ALERTA": 0,
+    "OK": 31,
     "INFO": 5,
     "TOTAL": 37
   },
   "indicadores": {
-    "caixa_final": 5176489440.18,
-    "receita_realizada": 44902545744.06,
-    "despesa_paga": 40494660462.24,
-    "ingressos": 99212002673.17,
-    "dispendios": 99212002673.17,
-    "despesa_empenhada": 43435887499.45,
-    "despesa_liquidada": 41222350905.83,
-    "ativo_total": 66783315844.06,
-    "patrimonio_liquido": -148812444802.24,
-    "resultado_exercicio": -16260451021.52
+    "caixa_final": 5158796582.87,
+    "receita_realizada": 45112020879.36,
+    "despesa_paga": 40727409902.78,
+    "ingressos": 99656598513.57,
+    "dispendios": 99656598513.57,
+    "despesa_empenhada": 43934404086.3,
+    "despesa_liquidada": 41936066187.7,
+    "ativo_total": 67070228902.99,
+    "patrimonio_liquido": -149096021840.85,
+    "resultado_exercicio": -16546782698.38
   },
   "historico": [
+    {
+      "gerado_em": "2026-12-18T04:55:11",
+      "totais": {
+        "ERRO": 1,
+        "ALERTA": 0,
+        "OK": 31,
+        "INFO": 5,
+        "TOTAL": 37
+      },
+      "erros": [
+        "BO-06"
+      ]
+    },
     {
       "gerado_em": "2026-12-17T14:14:18",
       "totais": {
@@ -589,17 +602,6 @@ const META = {
         "TOTAL": 37
       },
       "erros": []
-    },
-    {
-      "gerado_em": "2026-12-16T09:19:33",
-      "totais": {
-        "ERRO": 0,
-        "ALERTA": 1,
-        "OK": 31,
-        "INFO": 5,
-        "TOTAL": 37
-      },
-      "erros": []
     }
   ]
 };
@@ -609,49 +611,49 @@ const ACHADOS = [
     "m": "BF",
     "c": "BF-01",
     "t": "Ingressos = Dispêndios",
-    "d": "Ingressos 99,212,002,673.17  =  Dispêndios 99,212,002,673.17"
+    "d": "Ingressos 99,656,598,513.57  =  Dispêndios 99,656,598,513.57"
   },
   {
     "s": "OK",
     "m": "BF",
     "c": "BF-02",
     "t": "Transf. Recebidas = Transf. Concedidas",
-    "d": "Recebidas 42,686,344,709.01  =  Concedidas 42,686,344,709.01"
+    "d": "Recebidas 42,913,956,733.89  =  Concedidas 42,913,956,733.89"
   },
   {
     "s": "OK",
     "m": "BF",
     "c": "BF-03",
     "t": "Caixa Final positivo",
-    "d": "Caixa Final: 5,176,489,440.18"
+    "d": "Caixa Final: 5,158,796,582.87"
   },
   {
     "s": "OK",
     "m": "BF",
     "c": "BF-04",
     "t": "Caixa 111XXXXXX: razão = view de saldos",
-    "d": "BF (abertura+lançamentos) 5,176,489,440.18  =  SALDOCONTABIL acumulado 5,176,489,440.18"
+    "d": "BF (abertura+lançamentos) 5,158,796,582.87  =  SALDOCONTABIL acumulado 5,158,796,582.87"
   },
   {
     "s": "INFO",
     "m": "BF",
     "c": "BF-05",
     "t": "Composição do Balanço Financeiro",
-    "d": "Receita 44,902,545,744.06 | Transf.Receb 42,686,344,709.01 | Resgates 3,369,755,524.80 | Dep.Restit.Ing 2,470,642,727.61 | Outros Receb 100,003,312.39 | Saldo Ant 5,682,710,655.30 || Despesa 40,494,660,462.24 | Transf.Conc 42,686,344,709.01 | Aplicações 4,372,335,171.41 | RPÑP 1,079,696,269.14 | RPP 2,287,992,759.49 | Dep.Restit.Disp 2,849,746,992.64 | Ajustes -31,195,214.68 | Saldo Seg 5,472,421,523.92"
+    "d": "Receita 45,112,020,879.36 | Transf.Receb 42,913,956,733.89 | Resgates 3,369,755,524.80 | Dep.Restit.Ing 2,503,854,955.49 | Outros Receb 74,299,764.73 | Saldo Ant 5,682,710,655.30 || Despesa 40,727,409,902.78 | Transf.Conc 42,913,956,733.89 | Aplicações 4,382,766,558.58 | RPÑP 1,079,696,269.14 | RPP 2,287,992,759.49 | Dep.Restit.Disp 2,855,022,846.93 | Ajustes -31,195,214.68 | Saldo Seg 5,440,948,657.44"
   },
   {
     "s": "OK",
     "m": "BO",
     "c": "BO-01",
     "t": "Empenhada ≥ Liquidada e Empenhada ≥ Paga",
-    "d": "Empenhada 43,435,887,499.45  Liquidada 41,222,350,905.83  Paga 40,494,660,462.24"
+    "d": "Empenhada 43,934,404,086.30  Liquidada 41,936,066,187.70  Paga 40,727,409,902.78"
   },
   {
     "s": "OK",
     "m": "BO",
     "c": "BO-02",
     "t": "Despesa Empenhada ≤ Dotação Atualizada",
-    "d": "Empenhada 43,435,887,499.45  ≤  Atualizada 51,106,882,595.00"
+    "d": "Empenhada 43,934,404,086.30  ≤  Atualizada 51,106,882,595.00"
   },
   {
     "s": "OK",
@@ -661,18 +663,18 @@ const ACHADOS = [
     "d": "Nenhum registro de despesa com CONATUREZA ou COUO zerados"
   },
   {
-    "s": "ALERTA",
+    "s": "OK",
     "m": "BO",
     "c": "BO-04",
-    "t": "Previsão Adicional a Lançar pendente (C18)",
-    "d": "Saldo 521920500 = 14,329,121.00 (dos quais 0.00 já vem de mês(es) anterior(es) já encerrado(s)) — dotação aprovada ainda não reclassificada às contas definitivas; explica o gap do equilíbrio orçamentário. Mês em aberto: deve zerar até o fechamento. Veja rotina C18."
+    "t": "Previsão Adicional a Lançar (521920500) zerada",
+    "d": "Saldo INMES ≤ 12: 0.00 — nenhuma previsão pendente"
   },
   {
     "s": "OK",
     "m": "BO",
     "c": "BO-05",
     "t": "SC 622130400 (Despesa Paga) = SC 622920104",
-    "d": "622130400 40,494,660,462.24  =  622920104 40,494,660,462.24"
+    "d": "622130400 40,727,409,902.78  =  622920104 40,727,409,902.78"
   },
   {
     "s": "ERRO",
@@ -686,7 +688,7 @@ const ACHADOS = [
     "m": "DFC",
     "c": "DFC-01",
     "t": "Geracao Liquida (I+II+III) = Variacao do Caixa",
-    "d": "Geracao -283,840,101.56  =  Variacao -283,840,101.56"
+    "d": "Geracao -301,532,958.87  =  Variacao -301,532,958.87"
   },
   {
     "s": "OK",
@@ -700,91 +702,91 @@ const ACHADOS = [
     "m": "DFC",
     "c": "DFC-02b",
     "t": "Caixa Final positivo",
-    "d": "5,176,489,440.18"
+    "d": "5,158,796,582.87"
   },
   {
     "s": "INFO",
     "m": "DVP",
     "c": "DVP-01",
     "t": "Resultado Patrimonial (encerramento do exercício (mês 14) ainda não lançado)",
-    "d": "VPA 129,351,319,949.23  −  VPD 145,611,770,970.75  =  -16,260,451,021.52  — o GDF encerra as classes 3 e 4 no mês 14 contra a 237XXXXXX (não na 891); a validação do resultado neste período fica com os cruzamentos X6 (DMPL) e R1a (BP)  |  Lançamentos parciais na 891 (não é encerramento, não entra na comparação): UG 130101 256,016.48"
+    "d": "VPA 130,087,777,225.86  −  VPD 146,634,559,924.24  =  -16,546,782,698.38  — o GDF encerra as classes 3 e 4 no mês 14 contra a 237XXXXXX (não na 891); a validação do resultado neste período fica com os cruzamentos X6 (DMPL) e R1a (BP)  |  Lançamentos parciais na 891 (não é encerramento, não entra na comparação): UG 130101 256,016.48"
   },
   {
     "s": "OK",
     "m": "DVP",
     "c": "DVP-02a",
     "t": "VPA Total positivo",
-    "d": "129,351,319,949.23"
+    "d": "130,087,777,225.86"
   },
   {
     "s": "OK",
     "m": "DVP",
     "c": "DVP-02b",
     "t": "VPD Total positivo",
-    "d": "145,611,770,970.75"
+    "d": "146,634,559,924.24"
   },
   {
     "s": "INFO",
     "m": "DVP",
     "c": "DVP-03",
     "t": "Cobertura dos subtotais detalhados",
-    "d": "VPA: subtotais 90,092,069,100.30 de 129,351,319,949.23 | VPD: subtotais 68,892,585,016.58 de 145,611,770,970.75 — o restante não é aberto por grupo neste diagnóstico"
+    "d": "VPA: subtotais 90,820,402,802.54 de 130,087,777,225.86 | VPD: subtotais 69,542,502,220.43 de 146,634,559,924.24 — o restante não é aberto por grupo neste diagnóstico"
   },
   {
     "s": "OK",
     "m": "DMPL",
     "c": "DMPL-01",
     "t": "Fechamento DMPL: Saldo Ini + Movimento (razão) = Saldo Fin",
-    "d": "Ini -123,862,128,780.30  +  Mov. -8,689,865,000.42  =  -132,551,993,780.72  =  Fin -132,551,993,780.72"
+    "d": "Ini -123,862,128,780.30  +  Mov. -8,687,110,362.17  =  -132,549,239,142.47  =  Fin -132,549,239,142.47"
   },
   {
     "s": "INFO",
     "m": "DMPL",
     "c": "DMPL-02",
     "t": "Mutações do PL no período (exceto Resultado do Exercício)",
-    "d": "-8,689,865,000.42  — identificar origem: ajustes de exerc. anteriores, aumento de capital, reservas, avaliação patrimonial"
+    "d": "-8,687,110,362.17  — identificar origem: ajustes de exerc. anteriores, aumento de capital, reservas, avaliação patrimonial"
   },
   {
     "s": "INFO",
     "m": "DMPL",
     "c": "DMPL-03",
     "t": "Resultado do Exercício (DMPL)",
-    "d": "-16,260,451,021.52  — deve igualar o Resultado Patrimonial da DVP (controlado pelo cruzamento X6)"
+    "d": "-16,546,782,698.38  — deve igualar o Resultado Patrimonial da DVP (controlado pelo cruzamento X6)"
   },
   {
     "s": "OK",
     "m": "BP",
     "c": "BP-01",
     "t": "Ativo = Passivo + PL",
-    "d": "Ativo 66,783,315,844.06  =  Passivo+PL 66,783,315,844.06"
+    "d": "Ativo 67,070,228,902.99  =  Passivo+PL 67,070,228,902.99"
   },
   {
     "s": "OK",
     "m": "BP",
     "c": "BP-02",
     "t": "Ativo Circ + Não Circ esgota a classe 1",
-    "d": "Circ 18,513,426,807.75  +  NCirc 48,269,889,036.31  =  66,783,315,844.06  =  classe 1 66,783,315,844.06"
+    "d": "Circ 18,788,567,640.40  +  NCirc 48,281,661,262.59  =  67,070,228,902.99  =  classe 1 67,070,228,902.99"
   },
   {
     "s": "OK",
     "m": "BP",
     "c": "BP-03",
     "t": "Caixa positivo",
-    "d": "Caixa: 5,176,489,440.18"
+    "d": "Caixa: 5,158,796,582.87"
   },
   {
     "s": "OK",
     "m": "BP",
     "c": "BP-04",
     "t": "Passivo + PL esgota a classe 2",
-    "d": "Passivo 215,595,760,646.30  +  PL(231..237) -132,551,993,780.72  =  classe 2 83,043,766,865.58"
+    "d": "Passivo 216,166,250,743.84  +  PL(231..237) -132,549,239,142.47  =  classe 2 83,617,011,601.37"
   },
   {
     "s": "OK",
     "m": "BAL",
     "c": "BAL-01",
     "t": "Balancete (consolidado): Devedores (1+3+5+7) = Credores (2+4+6+8+9)",
-    "d": "Devedores 1,335,688,336,442.36  =  Cl.1 66,783,315,844.06  +  Cl.3 145,611,770,970.75  +  Cl.5 325,706,603,882.40  +  Cl.7 797,586,645,745.15  |  Credores 1,335,688,336,442.36  =  Cl.2 83,043,766,865.58  +  Cl.4 129,351,319,949.23  +  Cl.6 325,706,603,882.40  +  Cl.8 797,586,645,745.15  +  Cl.9 0.00"
+    "d": "Devedores 1,342,688,220,636.87  =  Cl.1 67,070,228,902.99  +  Cl.3 146,634,559,924.24  +  Cl.5 327,914,675,316.35  +  Cl.7 801,068,756,493.29  |  Credores 1,342,688,220,636.87  =  Cl.2 83,617,011,601.37  +  Cl.4 130,087,777,225.86  +  Cl.6 327,914,675,316.35  +  Cl.8 801,068,756,493.29  +  Cl.9 0.00"
   },
   {
     "s": "OK",
@@ -798,7 +800,7 @@ const ACHADOS = [
     "m": "X",
     "c": "X1b",
     "t": "Caixa Final: BF = DFC",
-    "d": "BF 5,176,489,440.18  =  DFC 5,176,489,440.18"
+    "d": "BF 5,158,796,582.87  =  DFC 5,158,796,582.87"
   },
   {
     "s": "OK",
@@ -812,42 +814,42 @@ const ACHADOS = [
     "m": "X",
     "c": "X6",
     "t": "Resultado do Exercício: DMPL = DVP",
-    "d": "DMPL -16,260,451,021.52  =  DVP -16,260,451,021.52"
+    "d": "DMPL -16,546,782,698.38  =  DVP -16,546,782,698.38"
   },
   {
     "s": "OK",
     "m": "X",
     "c": "R1a",
     "t": "Resultado do Exercício: BP = DVP(III)",
-    "d": "BP -16,260,451,021.52  =  DVP -16,260,451,021.52"
+    "d": "BP -16,546,782,698.38  =  DVP -16,546,782,698.38"
   },
   {
     "s": "OK",
     "m": "X",
     "c": "R2",
     "t": "Saldo Final DMPL = PL do BP",
-    "d": "DMPL -148,812,444,802.24  =  BP -148,812,444,802.24"
+    "d": "DMPL -149,096,021,840.85  =  BP -149,096,021,840.85"
   },
   {
     "s": "OK",
     "m": "X",
     "c": "R4a",
     "t": "Caixa: BP = DFC (Caixa Final)",
-    "d": "BP 5,176,489,440.18  =  DFC 5,176,489,440.18"
+    "d": "BP 5,158,796,582.87  =  DFC 5,158,796,582.87"
   },
   {
     "s": "OK",
     "m": "X",
     "c": "R7",
     "t": "Receita Realizada: BF = BO",
-    "d": "BF 44,902,545,744.06  =  BO 44,902,545,744.06"
+    "d": "BF 45,112,020,879.36  =  BO 45,112,020,879.36"
   },
   {
     "s": "OK",
     "m": "X",
     "c": "R8",
     "t": "Despesa Paga: BF = BO",
-    "d": "BF 40,494,660,462.24  =  BO 40,494,660,462.24"
+    "d": "BF 40,727,409,902.78  =  BO 40,727,409,902.78"
   },
   {
     "s": "OK",
@@ -865,6 +867,292 @@ const ACHADOS = [
   }
 ];
 var HISTORICO_FULL = [
+  {
+    "gerado_em": "2026-12-18T04:55:11",
+    "mes": 12,
+    "ano": 2026,
+    "escopo": "Consolidado",
+    "totais": {
+      "ERRO": 1,
+      "ALERTA": 0,
+      "OK": 31,
+      "INFO": 5,
+      "TOTAL": 37
+    },
+    "indicadores": {
+      "caixa_final": 5158796582.87,
+      "receita_realizada": 45112020879.36,
+      "despesa_paga": 40727409902.78,
+      "ingressos": 99656598513.57,
+      "dispendios": 99656598513.57,
+      "despesa_empenhada": 43934404086.3,
+      "despesa_liquidada": 41936066187.7,
+      "ativo_total": 67070228902.99,
+      "patrimonio_liquido": -149096021840.85,
+      "resultado_exercicio": -16546782698.38
+    },
+    "achados": [
+      {
+        "s": "OK",
+        "m": "BF",
+        "c": "BF-01",
+        "t": "Ingressos = Dispêndios",
+        "d": "Ingressos 99,656,598,513.57  =  Dispêndios 99,656,598,513.57"
+      },
+      {
+        "s": "OK",
+        "m": "BF",
+        "c": "BF-02",
+        "t": "Transf. Recebidas = Transf. Concedidas",
+        "d": "Recebidas 42,913,956,733.89  =  Concedidas 42,913,956,733.89"
+      },
+      {
+        "s": "OK",
+        "m": "BF",
+        "c": "BF-03",
+        "t": "Caixa Final positivo",
+        "d": "Caixa Final: 5,158,796,582.87"
+      },
+      {
+        "s": "OK",
+        "m": "BF",
+        "c": "BF-04",
+        "t": "Caixa 111XXXXXX: razão = view de saldos",
+        "d": "BF (abertura+lançamentos) 5,158,796,582.87  =  SALDOCONTABIL acumulado 5,158,796,582.87"
+      },
+      {
+        "s": "INFO",
+        "m": "BF",
+        "c": "BF-05",
+        "t": "Composição do Balanço Financeiro",
+        "d": "Receita 45,112,020,879.36 | Transf.Receb 42,913,956,733.89 | Resgates 3,369,755,524.80 | Dep.Restit.Ing 2,503,854,955.49 | Outros Receb 74,299,764.73 | Saldo Ant 5,682,710,655.30 || Despesa 40,727,409,902.78 | Transf.Conc 42,913,956,733.89 | Aplicações 4,382,766,558.58 | RPÑP 1,079,696,269.14 | RPP 2,287,992,759.49 | Dep.Restit.Disp 2,855,022,846.93 | Ajustes -31,195,214.68 | Saldo Seg 5,440,948,657.44"
+      },
+      {
+        "s": "OK",
+        "m": "BO",
+        "c": "BO-01",
+        "t": "Empenhada ≥ Liquidada e Empenhada ≥ Paga",
+        "d": "Empenhada 43,934,404,086.30  Liquidada 41,936,066,187.70  Paga 40,727,409,902.78"
+      },
+      {
+        "s": "OK",
+        "m": "BO",
+        "c": "BO-02",
+        "t": "Despesa Empenhada ≤ Dotação Atualizada",
+        "d": "Empenhada 43,934,404,086.30  ≤  Atualizada 51,106,882,595.00"
+      },
+      {
+        "s": "OK",
+        "m": "BO",
+        "c": "BO-03",
+        "t": "BALANCOGERAL: toda despesa tem classificação orçamentária",
+        "d": "Nenhum registro de despesa com CONATUREZA ou COUO zerados"
+      },
+      {
+        "s": "OK",
+        "m": "BO",
+        "c": "BO-04",
+        "t": "Previsão Adicional a Lançar (521920500) zerada",
+        "d": "Saldo INMES ≤ 12: 0.00 — nenhuma previsão pendente"
+      },
+      {
+        "s": "OK",
+        "m": "BO",
+        "c": "BO-05",
+        "t": "SC 622130400 (Despesa Paga) = SC 622920104",
+        "d": "622130400 40,727,409,902.78  =  622920104 40,727,409,902.78"
+      },
+      {
+        "s": "ERRO",
+        "m": "BO",
+        "c": "BO-06",
+        "t": "GND da conta corrente ≠ INCATEGORIA — Excel diverge do oficial por grupo",
+        "d": "Empenhada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Liquidada: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94  |  Paga: GND 3 (Outras Desp. Correntes) +98.94, GND 4 (Investimentos) -98.94.  Valor positivo = o Excel (bo.py) mostra a mais que o demonstrativo oficial. O total do BO não muda. Conferir qual das duas classificações está errada (conta corrente ou INCATEGORIA do saldo)."
+      },
+      {
+        "s": "OK",
+        "m": "DFC",
+        "c": "DFC-01",
+        "t": "Geracao Liquida (I+II+III) = Variacao do Caixa",
+        "d": "Geracao -301,532,958.87  =  Variacao -301,532,958.87"
+      },
+      {
+        "s": "OK",
+        "m": "DFC",
+        "c": "DFC-02a",
+        "t": "Caixa Inicial positivo",
+        "d": "5,460,329,541.74"
+      },
+      {
+        "s": "OK",
+        "m": "DFC",
+        "c": "DFC-02b",
+        "t": "Caixa Final positivo",
+        "d": "5,158,796,582.87"
+      },
+      {
+        "s": "INFO",
+        "m": "DVP",
+        "c": "DVP-01",
+        "t": "Resultado Patrimonial (encerramento do exercício (mês 14) ainda não lançado)",
+        "d": "VPA 130,087,777,225.86  −  VPD 146,634,559,924.24  =  -16,546,782,698.38  — o GDF encerra as classes 3 e 4 no mês 14 contra a 237XXXXXX (não na 891); a validação do resultado neste período fica com os cruzamentos X6 (DMPL) e R1a (BP)  |  Lançamentos parciais na 891 (não é encerramento, não entra na comparação): UG 130101 256,016.48"
+      },
+      {
+        "s": "OK",
+        "m": "DVP",
+        "c": "DVP-02a",
+        "t": "VPA Total positivo",
+        "d": "130,087,777,225.86"
+      },
+      {
+        "s": "OK",
+        "m": "DVP",
+        "c": "DVP-02b",
+        "t": "VPD Total positivo",
+        "d": "146,634,559,924.24"
+      },
+      {
+        "s": "INFO",
+        "m": "DVP",
+        "c": "DVP-03",
+        "t": "Cobertura dos subtotais detalhados",
+        "d": "VPA: subtotais 90,820,402,802.54 de 130,087,777,225.86 | VPD: subtotais 69,542,502,220.43 de 146,634,559,924.24 — o restante não é aberto por grupo neste diagnóstico"
+      },
+      {
+        "s": "OK",
+        "m": "DMPL",
+        "c": "DMPL-01",
+        "t": "Fechamento DMPL: Saldo Ini + Movimento (razão) = Saldo Fin",
+        "d": "Ini -123,862,128,780.30  +  Mov. -8,687,110,362.17  =  -132,549,239,142.47  =  Fin -132,549,239,142.47"
+      },
+      {
+        "s": "INFO",
+        "m": "DMPL",
+        "c": "DMPL-02",
+        "t": "Mutações do PL no período (exceto Resultado do Exercício)",
+        "d": "-8,687,110,362.17  — identificar origem: ajustes de exerc. anteriores, aumento de capital, reservas, avaliação patrimonial"
+      },
+      {
+        "s": "INFO",
+        "m": "DMPL",
+        "c": "DMPL-03",
+        "t": "Resultado do Exercício (DMPL)",
+        "d": "-16,546,782,698.38  — deve igualar o Resultado Patrimonial da DVP (controlado pelo cruzamento X6)"
+      },
+      {
+        "s": "OK",
+        "m": "BP",
+        "c": "BP-01",
+        "t": "Ativo = Passivo + PL",
+        "d": "Ativo 67,070,228,902.99  =  Passivo+PL 67,070,228,902.99"
+      },
+      {
+        "s": "OK",
+        "m": "BP",
+        "c": "BP-02",
+        "t": "Ativo Circ + Não Circ esgota a classe 1",
+        "d": "Circ 18,788,567,640.40  +  NCirc 48,281,661,262.59  =  67,070,228,902.99  =  classe 1 67,070,228,902.99"
+      },
+      {
+        "s": "OK",
+        "m": "BP",
+        "c": "BP-03",
+        "t": "Caixa positivo",
+        "d": "Caixa: 5,158,796,582.87"
+      },
+      {
+        "s": "OK",
+        "m": "BP",
+        "c": "BP-04",
+        "t": "Passivo + PL esgota a classe 2",
+        "d": "Passivo 216,166,250,743.84  +  PL(231..237) -132,549,239,142.47  =  classe 2 83,617,011,601.37"
+      },
+      {
+        "s": "OK",
+        "m": "BAL",
+        "c": "BAL-01",
+        "t": "Balancete (consolidado): Devedores (1+3+5+7) = Credores (2+4+6+8+9)",
+        "d": "Devedores 1,342,688,220,636.87  =  Cl.1 67,070,228,902.99  +  Cl.3 146,634,559,924.24  +  Cl.5 327,914,675,316.35  +  Cl.7 801,068,756,493.29  |  Credores 1,342,688,220,636.87  =  Cl.2 83,617,011,601.37  +  Cl.4 130,087,777,225.86  +  Cl.6 327,914,675,316.35  +  Cl.8 801,068,756,493.29  +  Cl.9 0.00"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "X1a",
+        "t": "Caixa Inicial: BF = DFC",
+        "d": "BF 5,460,329,541.74  =  DFC 5,460,329,541.74"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "X1b",
+        "t": "Caixa Final: BF = DFC",
+        "d": "BF 5,158,796,582.87  =  DFC 5,158,796,582.87"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "X2",
+        "t": "DFC: Geração Líquida (I+II+III) = Variação do Caixa",
+        "d": "Gap: 0.00"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "X6",
+        "t": "Resultado do Exercício: DMPL = DVP",
+        "d": "DMPL -16,546,782,698.38  =  DVP -16,546,782,698.38"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R1a",
+        "t": "Resultado do Exercício: BP = DVP(III)",
+        "d": "BP -16,546,782,698.38  =  DVP -16,546,782,698.38"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R2",
+        "t": "Saldo Final DMPL = PL do BP",
+        "d": "DMPL -149,096,021,840.85  =  BP -149,096,021,840.85"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R4a",
+        "t": "Caixa: BP = DFC (Caixa Final)",
+        "d": "BP 5,158,796,582.87  =  DFC 5,158,796,582.87"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R7",
+        "t": "Receita Realizada: BF = BO",
+        "d": "BF 45,112,020,879.36  =  BO 45,112,020,879.36"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R8",
+        "t": "Despesa Paga: BF = BO",
+        "d": "BF 40,727,409,902.78  =  BO 40,727,409,902.78"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R10a",
+        "t": "Pgtos RPNP: BF = BO",
+        "d": "BF 1,079,696,269.14  =  BO 1,079,696,269.14"
+      },
+      {
+        "s": "OK",
+        "m": "X",
+        "c": "R10b",
+        "t": "Pgtos RPP: BF = BO",
+        "d": "BF 2,287,992,759.49  =  BO 2,287,992,759.49"
+      }
+    ]
+  },
   {
     "gerado_em": "2026-12-17T14:14:18",
     "mes": 12,
@@ -7314,285 +7602,6 @@ var HISTORICO_FULL = [
         "c": "R10a",
         "t": "Pgtos RPNP: BF = BO",
         "d": "BF 1,079,486,244.37  =  BO 1,079,486,244.37"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R10b",
-        "t": "Pgtos RPP: BF = BO",
-        "d": "BF 2,287,990,558.05  =  BO 2,287,990,558.05"
-      }
-    ]
-  },
-  {
-    "gerado_em": "2026-11-24T05:15:35",
-    "mes": 11,
-    "ano": 2026,
-    "escopo": "Consolidado",
-    "totais": {
-      "ERRO": 0,
-      "ALERTA": 0,
-      "OK": 31,
-      "INFO": 5,
-      "TOTAL": 36
-    },
-    "indicadores": {
-      "caixa_final": 5606234978.73,
-      "receita_realizada": 41296969960.22,
-      "despesa_paga": 36486406766.03,
-      "ingressos": 91282032167.59,
-      "dispendios": 91282032167.59,
-      "despesa_empenhada": 39389835527.43,
-      "despesa_liquidada": 36884271796.76,
-      "ativo_total": 83610202872.24,
-      "patrimonio_liquido": -132170504975.95,
-      "resultado_exercicio": -584703244.43
-    },
-    "achados": [
-      {
-        "s": "OK",
-        "m": "BF",
-        "c": "BF-01",
-        "t": "Ingressos = Dispêndios",
-        "d": "Ingressos 91,282,032,167.59  =  Dispêndios 91,282,032,167.59"
-      },
-      {
-        "s": "OK",
-        "m": "BF",
-        "c": "BF-02",
-        "t": "Transf. Recebidas = Transf. Concedidas",
-        "d": "Recebidas 38,912,051,071.70  =  Concedidas 38,912,051,071.70"
-      },
-      {
-        "s": "OK",
-        "m": "BF",
-        "c": "BF-03",
-        "t": "Caixa Final positivo",
-        "d": "Caixa Final: 5,606,234,978.73"
-      },
-      {
-        "s": "OK",
-        "m": "BF",
-        "c": "BF-04",
-        "t": "Caixa 111XXXXXX: razão = view de saldos",
-        "d": "BF (abertura+lançamentos) 5,606,234,978.73  =  SALDOCONTABIL acumulado 5,606,234,978.73"
-      },
-      {
-        "s": "INFO",
-        "m": "BF",
-        "c": "BF-05",
-        "t": "Composição do Balanço Financeiro",
-        "d": "Receita 41,296,969,960.22 | Transf.Receb 38,912,051,071.70 | Resgates 3,006,764,687.56 | Dep.Restit.Ing 2,306,236,973.14 | Outros Receb 77,298,819.67 | Saldo Ant 5,682,710,655.30 || Despesa 36,486,406,766.03 | Transf.Conc 38,912,051,071.70 | Aplicações 3,956,901,025.32 | RPÑP 1,079,183,013.39 | RPP 2,287,990,558.05 | Dep.Restit.Disp 2,712,700,362.37 | Ajustes -32,694,017.78 | Saldo Seg 5,879,493,388.51"
-      },
-      {
-        "s": "OK",
-        "m": "BO",
-        "c": "BO-01",
-        "t": "Empenhada ≥ Liquidada e Empenhada ≥ Paga",
-        "d": "Empenhada 39,389,835,527.43  Liquidada 36,884,271,796.76  Paga 36,486,406,766.03"
-      },
-      {
-        "s": "OK",
-        "m": "BO",
-        "c": "BO-02",
-        "t": "Despesa Empenhada ≤ Dotação Atualizada",
-        "d": "Empenhada 39,389,835,527.43  ≤  Atualizada 49,828,513,490.00"
-      },
-      {
-        "s": "OK",
-        "m": "BO",
-        "c": "BO-03",
-        "t": "BALANCOGERAL: toda despesa tem classificação orçamentária",
-        "d": "Nenhum registro de despesa com CONATUREZA ou COUO zerados"
-      },
-      {
-        "s": "OK",
-        "m": "BO",
-        "c": "BO-04",
-        "t": "Previsão Adicional a Lançar (521920500) zerada",
-        "d": "Saldo INMES ≤ 11: 0.00 — nenhuma previsão pendente"
-      },
-      {
-        "s": "OK",
-        "m": "BO",
-        "c": "BO-05",
-        "t": "SC 622130400 (Despesa Paga) = SC 622920104",
-        "d": "622130400 36,486,406,766.03  =  622920104 36,486,406,766.03"
-      },
-      {
-        "s": "OK",
-        "m": "DFC",
-        "c": "DFC-01",
-        "t": "Geracao Liquida (I+II+III) = Variacao do Caixa",
-        "d": "Geracao 145,905,436.99  =  Variacao 145,905,436.99"
-      },
-      {
-        "s": "OK",
-        "m": "DFC",
-        "c": "DFC-02a",
-        "t": "Caixa Inicial positivo",
-        "d": "5,460,329,541.74"
-      },
-      {
-        "s": "OK",
-        "m": "DFC",
-        "c": "DFC-02b",
-        "t": "Caixa Final positivo",
-        "d": "5,606,234,978.73"
-      },
-      {
-        "s": "INFO",
-        "m": "DVP",
-        "c": "DVP-01",
-        "t": "Resultado Patrimonial (encerramento do exercício só em dezembro)",
-        "d": "VPA 137,564,046,746.38  −  VPD 138,148,749,990.81  =  -584,703,244.43  — a 891XXXXXX só fecha o exercício em dezembro; a validação do resultado neste período fica com os cruzamentos X6 (DMPL) e R1a (BP)  |  Lançamentos parciais na 891 (não é encerramento, não entra na comparação): UG 130101 256,016.48"
-      },
-      {
-        "s": "OK",
-        "m": "DVP",
-        "c": "DVP-02a",
-        "t": "VPA Total positivo",
-        "d": "137,564,046,746.38"
-      },
-      {
-        "s": "OK",
-        "m": "DVP",
-        "c": "DVP-02b",
-        "t": "VPD Total positivo",
-        "d": "138,148,749,990.81"
-      },
-      {
-        "s": "INFO",
-        "m": "DVP",
-        "c": "DVP-03",
-        "t": "Cobertura dos subtotais detalhados",
-        "d": "VPA: subtotais 81,619,546,386.34 de 137,564,046,746.38 | VPD: subtotais 61,921,729,777.17 de 138,148,749,990.81 — o restante não é aberto por grupo neste diagnóstico"
-      },
-      {
-        "s": "OK",
-        "m": "DMPL",
-        "c": "DMPL-01",
-        "t": "Fechamento DMPL: Saldo Ini + Movimento (razão) = Saldo Fin",
-        "d": "Ini -123,862,128,780.30  +  Mov. -7,723,672,951.22  =  -131,585,801,731.52  =  Fin -131,585,801,731.52"
-      },
-      {
-        "s": "INFO",
-        "m": "DMPL",
-        "c": "DMPL-02",
-        "t": "Mutações do PL no período (exceto Resultado do Exercício)",
-        "d": "-7,723,672,951.22  — identificar origem: ajustes de exerc. anteriores, aumento de capital, reservas, avaliação patrimonial"
-      },
-      {
-        "s": "INFO",
-        "m": "DMPL",
-        "c": "DMPL-03",
-        "t": "Resultado do Exercício (DMPL)",
-        "d": "-584,703,244.43  — deve igualar o Resultado Patrimonial da DVP (controlado pelo cruzamento X6)"
-      },
-      {
-        "s": "OK",
-        "m": "BP",
-        "c": "BP-01",
-        "t": "Ativo = Passivo + PL",
-        "d": "Ativo 83,610,202,872.24  =  Passivo+PL 83,610,202,872.24"
-      },
-      {
-        "s": "OK",
-        "m": "BP",
-        "c": "BP-02",
-        "t": "Ativo Circ + Não Circ esgota a classe 1",
-        "d": "Circ 19,013,090,964.42  +  NCirc 64,597,111,907.82  =  83,610,202,872.24  =  classe 1 83,610,202,872.24"
-      },
-      {
-        "s": "OK",
-        "m": "BP",
-        "c": "BP-03",
-        "t": "Caixa positivo",
-        "d": "Caixa: 5,606,234,978.73"
-      },
-      {
-        "s": "OK",
-        "m": "BP",
-        "c": "BP-04",
-        "t": "Passivo + PL esgota a classe 2",
-        "d": "Passivo 215,780,707,848.19  +  PL(231..237) -131,585,801,731.52  =  classe 2 84,194,906,116.67"
-      },
-      {
-        "s": "OK",
-        "m": "BAL",
-        "c": "BAL-01",
-        "t": "Balancete (consolidado): Devedores (1+3+5+7) = Credores (2+4+6+8+9)",
-        "d": "Devedores 1,262,025,516,718.28  =  Cl.1 83,610,202,872.24  +  Cl.3 138,148,749,990.81  +  Cl.5 306,616,596,501.37  +  Cl.7 733,649,967,353.86  |  Credores 1,262,025,516,718.28  =  Cl.2 84,194,906,116.67  +  Cl.4 137,564,046,746.38  +  Cl.6 306,616,596,501.37  +  Cl.8 733,649,967,353.86  +  Cl.9 0.00"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "X1a",
-        "t": "Caixa Inicial: BF = DFC",
-        "d": "BF 5,460,329,541.74  =  DFC 5,460,329,541.74"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "X1b",
-        "t": "Caixa Final: BF = DFC",
-        "d": "BF 5,606,234,978.73  =  DFC 5,606,234,978.73"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "X2",
-        "t": "DFC: Geração Líquida (I+II+III) = Variação do Caixa",
-        "d": "Gap: 0.00"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "X6",
-        "t": "Resultado do Exercício: DMPL = DVP",
-        "d": "DMPL -584,703,244.43  =  DVP -584,703,244.43"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R1a",
-        "t": "Resultado do Exercício: BP = DVP(III)",
-        "d": "BP -584,703,244.43  =  DVP -584,703,244.43"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R2",
-        "t": "Saldo Final DMPL = PL do BP",
-        "d": "DMPL -132,170,504,975.95  =  BP -132,170,504,975.95"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R4a",
-        "t": "Caixa: BP = DFC (Caixa Final)",
-        "d": "BP 5,606,234,978.73  =  DFC 5,606,234,978.73"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R7",
-        "t": "Receita Realizada: BF = BO",
-        "d": "BF 41,296,969,960.22  =  BO 41,296,969,960.22"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R8",
-        "t": "Despesa Paga: BF = BO",
-        "d": "BF 36,486,406,766.03  =  BO 36,486,406,766.03"
-      },
-      {
-        "s": "OK",
-        "m": "X",
-        "c": "R10a",
-        "t": "Pgtos RPNP: BF = BO",
-        "d": "BF 1,079,183,013.39  =  BO 1,079,183,013.39"
       },
       {
         "s": "OK",
