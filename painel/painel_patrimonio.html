@@ -1,228 +1,62 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patrimonio</title>
-<style>
-:root {
-  --brand:#1A4A8F; --pg:#F1F4FB; --s1:#FFF; --s2:#E8EDF7; --bd:#C8D5ED;
-  --t1:#0D1829; --t2:#4C5C7A; --t3:#8A9BBD;
-  --err:#BE1C1C; --err-bg:#FEF2F2; --err-bd:#FECACA;
-  --wrn:#9A6100; --wrn-bg:#FFFBEB; --wrn-bd:#FDE68A;
-  --ok:#156030;  --ok-bg:#F0FDF4;  --ok-bd:#BBF7D0;
-  --inf:#1547A0; --inf-bg:#EFF6FF; --inf-bd:#BFDBFE;
-  --fn:'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --fm:'Cascadia Code','SF Mono',Consolas,'Courier New',monospace;
-  --r:8px;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --brand:#4889D8; --pg:#080C18; --s1:#101827; --s2:#182035; --bd:#1D2C48;
-  --t1:#D4DFF5; --t2:#6A7EA6; --t3:#3D5070;
-  --err:#F87171; --err-bg:#170404; --err-bd:#7F1D1D;
-  --wrn:#FBBA47; --wrn-bg:#140C00; --wrn-bd:#78350F;
-  --ok:#4ADE80;  --ok-bg:#031309;  --ok-bd:#14532D;
-  --inf:#93C5FD; --inf-bg:#0C1A35; --inf-bd:#1E3A5F;
-}}
-:root[data-theme="dark"]{
-  --brand:#4889D8; --pg:#080C18; --s1:#101827; --s2:#182035; --bd:#1D2C48;
-  --t1:#D4DFF5; --t2:#6A7EA6; --t3:#3D5070;
-  --err:#F87171; --err-bg:#170404; --err-bd:#7F1D1D;
-  --wrn:#FBBA47; --wrn-bg:#140C00; --wrn-bd:#78350F;
-  --ok:#4ADE80;  --ok-bg:#031309;  --ok-bd:#14532D;
-  --inf:#93C5FD; --inf-bg:#0C1A35; --inf-bd:#1E3A5F;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fn);font-size:14px;line-height:1.5;color:var(--t1);background:var(--pg)}
-.hd{background:var(--brand);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10}
-.hd-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.hd-sub{font-size:12px;opacity:.72;margin-top:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r)}
-.nav a{font-size:12px;font-weight:600;color:var(--brand);text-decoration:none;padding:4px 10px;border-radius:100px;border:1px solid var(--bd)}
-.nav a:hover{border-color:var(--brand)}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.kpi{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi-stripe,var(--bd))}
-.kpi-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:6px}
-.kpi-val{font-size:24px;font-weight:700;letter-spacing:-.025em;color:var(--kpi-color,var(--t1))}
-.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
-.card-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--bd);font-size:14px;font-weight:700}
-.card-hd span{font-size:11px;font-weight:400;color:var(--t3)}
-.chip{font-size:10px;font-weight:600;padding:1px 8px;border-radius:100px;border:1px solid;display:inline-block;white-space:nowrap}
-.c-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
-.c-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}
-.c-alr{background:var(--wrn-bg);color:var(--wrn);border-color:var(--wrn-bd)}
-.c-inf{background:var(--inf-bg);color:var(--inf);border-color:var(--inf-bd)}
-table.resumo{width:100%;border-collapse:collapse;font-size:13px}
-table.resumo th,table.resumo td{padding:8px 20px;text-align:right;border-bottom:1px solid var(--bd)}
-table.resumo th:first-child,table.resumo td:first-child{text-align:left}
-table.resumo thead th{background:var(--s2);font-size:11px;text-transform:uppercase;color:var(--t2)}
-details.dem{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
-details.dem summary{padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;background:var(--s2)}
-details.dem summary::-webkit-details-marker{display:none}
-details.dem summary::after{content:'+';font-size:16px;color:var(--t3)}
-details.dem[open] summary::after{content:'\2212'}
-.dem-body{padding:16px 20px;display:flex;flex-direction:column;gap:18px}
-.tbl-titulo{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:6px}
-table.tbl-oficial{width:100%;border-collapse:collapse;font-size:12.5px;font-family:var(--fm)}
-table.tbl-oficial th,table.tbl-oficial td{padding:5px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
-table.tbl-oficial th{background:var(--s2);font-weight:700;font-family:var(--fn)}
-table.tbl-oficial td:first-child,table.tbl-oficial th:first-child{white-space:normal;font-family:var(--fn)}
-.aud-list{display:flex;flex-direction:column;gap:8px}
-.aud-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--bd);border-radius:6px}
-.aud-txt{display:flex;flex-direction:column;gap:2px;font-size:13px}
-.aud-txt span{color:var(--t2);font-size:12.5px}
-.aud-vazio{color:var(--t3);font-size:12.5px;font-style:italic}
-footer{font-size:11px;color:var(--t3);text-align:center;padding:12px}
-.run-wrap{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r)}
-.run-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);white-space:nowrap;flex-shrink:0}
-#run-select{flex:1;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--s2);color:var(--t1);font-size:12px;font-family:var(--fn);cursor:pointer;max-width:520px}
-#run-select:focus{outline:2px solid var(--brand);outline-offset:1px}
-.run-note{font-size:11.5px;color:var(--t3);font-style:italic}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-a.comp{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--bd);
-  border-radius:var(--r);text-decoration:none;color:var(--t1);overflow:hidden;
-  transition:border-color .15s,transform .15s}
-a.comp:hover{border-color:var(--brand);transform:translateY(-2px)}
-.comp-hd{padding:16px 18px 6px;display:flex;gap:12px;align-items:center}
-.comp-ic{font-size:22px;width:40px;height:40px;border-radius:10px;background:var(--s2);
-  display:flex;align-items:center;justify-content:center}
-.comp-hd h3{font-size:14px}
-.comp-hd p{font-size:12px;color:var(--t2)}
-.comp-num{padding:8px 18px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.comp-num div{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
-.comp-num b{display:block;font-size:15px;color:var(--t1);text-transform:none;letter-spacing:0}
-.comp-link{border-top:1px solid var(--bd);padding:9px 18px;font-size:12px;font-weight:600;
-  color:var(--brand);background:var(--s2)}
-.intro{font-size:13px;color:var(--t2);max-width:760px}
-</style>
-</head>
-<body>
-<div id="_gate" style="display:none;position:fixed;inset:0;z-index:9999;
-  background:#0d1b3e;align-items:center;justify-content:center;font-family:'Segoe UI',system-ui,sans-serif">
-  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;
-    padding:40px 48px;min-width:300px;max-width:400px;text-align:center;width:90%">
+<meta name="robots" content="noindex,nofollow">
+<title>Controles Cont&aacute;beis &middot; acesso restrito</title>
+<style>body{margin:0;background:#0d1b3e;font-family:'Segoe UI',system-ui,sans-serif}</style>
+</head><body>
+<div id="_gate" style="position:fixed;inset:0;z-index:9999;background:#0d1b3e;display:flex;
+  align-items:center;justify-content:center">
+  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;padding:40px 48px;
+    min-width:300px;max-width:400px;text-align:center;width:90%">
     <div style="font-size:30px;margin-bottom:12px">&#128274;</div>
-    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">
-      Controles Cont&aacute;beis</div>
+    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">Controles Cont&aacute;beis</div>
     <div style="color:#9ab0cc;font-size:12px;margin-bottom:24px">GDF &middot; CONTDF</div>
-    <input id="_gpw" type="password" placeholder="Senha de acesso"
-      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;
-      background:#0d1b3e;color:#fff;font-size:14px;outline:none;margin-bottom:12px;
-      box-sizing:border-box">
-    <button id="_gbtn"
-      style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
+    <input id="_gpw" type="password" placeholder="Senha de acesso" autocomplete="current-password"
+      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;background:#0d1b3e;
+      color:#fff;font-size:14px;outline:none;margin-bottom:12px;box-sizing:border-box">
+    <button id="_gbtn" style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
       border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>
     <div id="_gerr" style="color:#f87171;font-size:12px;margin-top:10px;min-height:16px"></div>
   </div>
 </div>
+<noscript><p style="color:#fff;text-align:center">Este painel precisa de JavaScript.</p></noscript>
+<script id="_cifra" type="application/json">{"v":1,"k":"b46cdeb46d","i":600000,"s":"zGpooeJQSawaWjF3wkjpJw==","n":"kTLS91eQEhWKj/O6","c":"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"}</script>
 <script>
 (function(){
-  var H="2bea89a49ae0f463aa32710bb5d4d3d2118613e0b822d7fcc6d09ca5c9e402b2",K="gate_"+H.slice(0,8);
-  var g=document.getElementById('_gate');
-  if(!g) return;
-  if(sessionStorage.getItem(K)===H){return;}
-  g.style.display='flex';
-  document.body.style.overflow='hidden';
-  var inp=document.getElementById('_gpw');
-  var btn=document.getElementById('_gbtn');
-  var err=document.getElementById('_gerr');
-  function ok(){g.style.display='none';document.body.style.overflow='';}
-  async function check(){
-    var enc=new TextEncoder().encode(inp.value);
-    var buf=await crypto.subtle.digest('SHA-256',enc);
-    var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-    if(hex===H){sessionStorage.setItem(K,H);ok();}
-    else{err.textContent='Senha incorreta.';inp.value='';inp.focus();}
+  var D=JSON.parse(document.getElementById('_cifra').textContent);
+  var SK='ck_'+D.k;
+  var inp=document.getElementById('_gpw'),btn=document.getElementById('_gbtn'),err=document.getElementById('_gerr');
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function b64e(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+  async function abrir(raw){
+    var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.n)},key,b64(D.c));
+    var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html=await new Response(st).text();
+    document.open();document.write(html);document.close();
   }
-  btn.addEventListener('click',check);
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-  inp.focus();
+  async function derivar(pw){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+    var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(D.s),iterations:D.i},base,256);
+    return new Uint8Array(bits);
+  }
+  async function entrar(){
+    err.textContent='';btn.disabled=true;btn.textContent='Abrindo...';
+    try{
+      var raw=await derivar(inp.value);
+      await abrir(raw);
+      try{localStorage.setItem(SK,b64e(raw));}catch(e){}
+    }catch(e){
+      err.textContent='Senha incorreta.';inp.value='';inp.focus();
+      btn.disabled=false;btn.textContent='Entrar';
+    }
+  }
+  btn.addEventListener('click',entrar);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
+  var guardada=null;try{guardada=localStorage.getItem(SK);}catch(e){}
+  if(guardada){abrir(b64(guardada)).catch(function(){try{localStorage.removeItem(SK);}catch(e){}inp.focus();});}
+  else{inp.focus();}
 })();
 </script>
-
-<header class="hd">
-  <div>
-    <div class="hd-title">Patrimonio</div>
-    <div class="hd-sub">Controles patrimoniais do GDF &middot; atualizado em 29/12/2026 05:09</div>
-  </div>
-  <a href="../index.html"
-     style="color:#fff;text-decoration:none;font-size:12px;font-weight:600">
-    &larr; Todos os paineis</a>
-</header>
-<main class="wrap">
-  <p class="intro">Paineis de controle do patrimonio, conferindo o que esta registrado no SIGGO
-  (contabilidade) contra os sistemas de controle patrimonial. Selecione o componente.</p>
-  <div class="grid">
-    <a class="comp" href="patrimonio_imoveis.html">
-      <div class="comp-hd">
-        <div class="comp-ic">&#127970;</div>
-        <div>
-          <h3>Imoveis</h3>
-          <p>Conciliacao SIGGO &times; SISGEPAT &middot; conta 1232 &middot; Dezembro/2026</p>
-        </div>
-      </div>
-      <div class="comp-num">
-        <div>Dif. conciliavel<b style="color:var(--err)">R$ 377,5 mi</b></div>
-        <div>UGs que fecham<b>20 de 64</b></div>
-        <div>Transferencias pend.<b>12</b></div>
-        <div>Eventos pendentes<b>80</b></div>
-      </div>
-      <div class="comp-link">Abrir painel &rarr;</div>
-    </a>
-    <a class="comp" href="painel_obras_sisgepat.html">
-      <div class="comp-hd">
-        <div class="comp-ic">&#128679;</div>
-        <div>
-          <h3>Obras em andamento</h3>
-          <p>Fila de digitacao no SISGEPAT &middot; 152 NLs &middot; controle_obras_20260928_170409.xlsx</p>
-        </div>
-      </div>
-      <div class="comp-num">
-        <div>Prontas p/ lancar<b>116</b></div>
-        <div>A verificar<b>36</b></div>
-        <div>Fila acionavel<b>R$ 60,1 mi</b></div>
-        <div>NEs com dif.<b style="color:var(--err)">48</b></div>
-      </div>
-      <div class="comp-link">Abrir painel &rarr;</div>
-    </a>
-    <a class="comp" href="painel_tombamentos.html">
-      <div class="comp-hd">
-        <div class="comp-ic">&#127757;</div>
-        <div>
-          <h3>Mapa de Tombamentos</h3>
-          <p>Georeferenciamento dos bens imoveis &middot; SISGEPAT &middot; 29/12/2026 05:06</p>
-        </div>
-      </div>
-      <div class="comp-num">
-        <div>Tombamentos<b>6.316</b></div>
-        <div>Georeferenciados<b>6.316</b></div>
-        <div>Valor (T+E)<b>R$ 249,73 bi</b></div>
-        <div>Fonte<b>SISGEPAT</b></div>
-      </div>
-      <div class="comp-link">Abrir mapa &rarr;</div>
-    </a>
-    <a class="comp" href="painel_legislacao.html">
-      <div class="comp-hd">
-        <div class="comp-ic">&#9878;&#65039;</div>
-        <div>
-          <h3>Legislacao de Imoveis</h3>
-          <p>Leis, decretos, decisoes TCDF e pareceres PGDF</p>
-        </div>
-      </div>
-      <div class="comp-num">
-        <div>Documentos<b>42</b></div>
-        <div>Vigentes<b>13</b></div>
-        <div>A revisar vigencia<b>28</b></div>
-        <div>Situacoes cobertas<b>29</b></div>
-      </div>
-      <div class="comp-link">Abrir catalogo &rarr;</div>
-    </a>
-  </div>
-  <footer>Painel gerado por painel_patrimonio.py. Cards de Obras e Mapa de Tombamentos gerados pelos scripts correspondentes.</footer>
-</main>
-</body>
-</html>
+</body></html>

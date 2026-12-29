@@ -1,121 +1,62 @@
-<!doctype html><meta charset="utf-8"><body>
-<div id="_gate" style="display:none;position:fixed;inset:0;z-index:9999;
-  background:#0d1b3e;align-items:center;justify-content:center;font-family:'Segoe UI',system-ui,sans-serif">
-  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;
-    padding:40px 48px;min-width:300px;max-width:400px;text-align:center;width:90%">
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Controles Cont&aacute;beis &middot; acesso restrito</title>
+<style>body{margin:0;background:#0d1b3e;font-family:'Segoe UI',system-ui,sans-serif}</style>
+</head><body>
+<div id="_gate" style="position:fixed;inset:0;z-index:9999;background:#0d1b3e;display:flex;
+  align-items:center;justify-content:center">
+  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;padding:40px 48px;
+    min-width:300px;max-width:400px;text-align:center;width:90%">
     <div style="font-size:30px;margin-bottom:12px">&#128274;</div>
-    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">
-      Controles Cont&aacute;beis</div>
+    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">Controles Cont&aacute;beis</div>
     <div style="color:#9ab0cc;font-size:12px;margin-bottom:24px">GDF &middot; CONTDF</div>
-    <input id="_gpw" type="password" placeholder="Senha de acesso"
-      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;
-      background:#0d1b3e;color:#fff;font-size:14px;outline:none;margin-bottom:12px;
-      box-sizing:border-box">
-    <button id="_gbtn"
-      style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
+    <input id="_gpw" type="password" placeholder="Senha de acesso" autocomplete="current-password"
+      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;background:#0d1b3e;
+      color:#fff;font-size:14px;outline:none;margin-bottom:12px;box-sizing:border-box">
+    <button id="_gbtn" style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
       border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>
     <div id="_gerr" style="color:#f87171;font-size:12px;margin-top:10px;min-height:16px"></div>
   </div>
 </div>
+<noscript><p style="color:#fff;text-align:center">Este painel precisa de JavaScript.</p></noscript>
+<script id="_cifra" type="application/json">{"v":1,"k":"b46cdeb46d","i":600000,"s":"zGpooeJQSawaWjF3wkjpJw==","n":"iD3760Tujq3kk67P","c":"WkKzQb/opP22obby8Wt2O6F5UvUmyMQBb+Ou5jlwUCu3Br3vd9003lGI3yexBCQmGO8nN6vQ7PLhJktgvctS6cRUkhCMQeBvsJpH1dB6mHw0YvJO7ikrjrqMbR4rhZ0vau4rhfqz7bH0+/3vcgdMNS67cWhtxpSVJQPfQcGCLxu01IgnEK0oqAcBogGSH1HG8lI4F1uDaso6IpAbA++zdVkYLFstRtkfoj/84hG5DRd6NMkq+EAb/uw1lbXiM4ON0n+cYLmbm7dhZJjBgAPpIhREs7c1Y1Dq3c1LoN4iiim+Ba0VVydWhMwJncYOapp6YR1OBggm3uxUDfUyY28csdXyEh2NgkMBBnwy15EQHHAAwy2yBr402dwLLuplkJ1ydTja6EeHxVYAeRgKefFeTtyEzmAUA820c96X4LUP59XPCJ7FN6+XqItxVod+1LG0bgZhivMMuiLdmZYeyfVjrtNUNSKm/FZGPPE5yruAKTxE4HB6j0a/16G+j80dEa+IBxh4H7EFGQ6IA7AChxIgKHRhQCuJIF3dYA/UyZ4BF2C4mBHzSgt/mB/7VAgUiLwjhQph1+1XP287Mgh+XkTJSNmE2h0tfbCd/xeeH1xzp9LdqHHZ0LP0d94t9upn0Jy7uLKMlfML4TtdXGTKWe/XStU452mq+oA/iw3cr59GYPQdxFC4aRwYNcBLuI+wrMS58l24xCAKjM2vAGU4yGnpkzg0leN8EDAwqfSaatiwkr4cIt7Xnc7WtDfHEidN+WdK+DpIvnfSTLiEMVNyaQ7Q48DstRTZSo7xbDyqAlmI40ZLSS4kV1qySpajAS9HJWvlqc9dk+Wq37zFfV67DvTfWAQt4nZO3C2nKD1DSZ1F0949HmeARZCn+hOiqMXNKDjadbTt8qh1QZA/i6yKp1bZIeO5Eb9uA15tLIYC5DfBt2gdAEi2OHXIEpJQ2q9ctnIN5bsaIfaSogdNZwWZ+oTKr6j6bmsnYv9vS77UreaI9uyMzur+Ba/m35kyCDDH9mJfUAxGjuU0qCfSjYm/BGeEn3r9pJ0wXvADTQOJa3yVV+9RLNXjTLyHGyWJxQCZeImkKKuCsakGW7YqO3Yxtkr0n/mWD14jYK5n7kZjS03IPkObKiShehWDh00lW//dJPVjlmeb/X3CubKD6FM8rbd2FJda0s5HImisDaLIbVYs9RGiZ7UYGklQvpCkBbtqDnZiE22pf77AZTXbpYfehvzy3x86h8bw/RO+/rSneZ1jp550zGaj66i1sOGmSKIz8uqr0gQzUUB2mOnKVYqH91rPTFACBLqsSreaW14micSnCRlnf/sh/ddBFlplqmONaSjzVDn2pv/eBob4EK6TV9m0f0T7XWvnSLg2mrIkULqe/+PoPF80WlJU37X9PPRtmYb4gsRTH1P31++mh17dzu2n+fu7nGFx2WyIQog7ShK+8fngFcp9fVz5B5scDxIo0NqZ5HxuQu/+hqm1Lwe0Xc9ZXBfsLypC445t7z6qRLPj2GN52vtjBHEUCeasDZ02hzkNt+M02c0hEDydV4QouMzViNUaROP/yA1DvNBobC6A/YkYsmd6N8aZXfxIl0v1rYwO1nlPJ6ZzD3Jd+xgaJPJau5pya34JkHqRoxJQCA+d5pYp9DaKqsh2UcnjYnQOBxL5RhDB/YdvShvagi6WU8ALwL7ALBKAIQHEGnGWv99uS47kFZ6Biz8XIzBUY4aGkddG9zOWWV+QSJ2X5PvIE1g49L8YqJkOfO1Bq+5WXeb/3wEnzG7ET6AP31y8ra6FBVpJkgTdS/+Zc9e3CQ2C6H3+sgalM79huddv56LSV80fPuAd9TZ+QJ0ZUx4OpsmnP9lEdPx5ZtZZg7HtHc3aephV09fEUFO6PKRrNsdIp3EQ4T8fgFCa5eTBXwnKEeMPXQPwoNtGtddSISN+dHv8MDSY5DTf0mTKqb9Foceb5T3ffniuc0haSf2IkOVJ1kQO1suRvQBL+7CcO08Cw842I1KLEC0EzcHpveKLiBgkLkoHsuoBTRBcLjXXV+FH8vbyN6X+hqLYQjW5rmmbNOvKKLoVQdS7pKrQpmPoa8gbeHv9S6Jj69vjfIBBErVhG9/30nclvZqKXs8h7q585oJq1GmDsPxIp+9d4WqpdXmGoN+QmtB/nBkAEORCEN8yesB5H5iCSw+IYXpgHHQLAbT4lvbkHxde8v6pBxUBRfO1fbvgHvaLHg5fqa85S8qFsK7bPZPwdoetbpDnQyJgqJX5U4UMl0NTImjn3JNgbXWON6+IkPPJGfqFhzPZrTGj9CVFEVR5vbtSJdW5PhrRw/Ap/T+6xx4yVQSJwADRs/PSUo9LGv9rN13kb9JrGIWLsL1NWuGscK0lmBzMOghMmTEFCA8defYgId5IkOyBcxx3pmn2pkrKTJng1rAJm9Yz6BKH2rGJCmKd1FJyuTeBKROK9VlKPj9fS5W4BLR5DxP1D9/6Q4cRMFxY65N0ggxVvszPnh/nXzO9FjXOKpBkDqxRzOkE0dpblGK9WyWMwm6jcRcMiOoLm6XLpOazeaezJrVqz24DhwXPJk5DduRXb/B0IsQFpvx2SaoOMdp7LQRtlhjkzleZOx9kF1BkJ4oKGLLXw9nRPDZOQl+ZMDeTG9xg3cuuCQhimtB0f6GJ6Wkxrt9QMMU8y/Mvzelul4MgWMrafJ2uJK4Z3JJWMXvnXaIHujP2uVOd3TQ9mCdX2yrgxlzd/4ENbRTQ5nLqD8Iqpcu9XvjWfpiV9PsomeboAH4yHWcPwbaDxgXA2om/E62vptrnXDBHnq6mEpc1LsXW1LP695yAfdRdtmeqi6B1VYF4LofaA52QZevjUqrnXpBRa4E1UIg0J7dgdfh1tiNOYrxYLjlkIvLmpK6pi2dOd75bWEEfoatgxn8E9vYWQl6GvK93gliNytNt7fYDdRnSlvXxACJsnVgac6GXUvjAqeNdVsqqJQbf0nAc0j80ENSThu4OvVGlMeU+AXt4EfSt5Ybhf0IpYj/Q5jInyQN1A3kfiqLkjJO2muCaq303Hlid+WeUdm5MK00kx3733WfBlLdi6nKRP5bH6oe+mtZsN7iVYnMl9WCCdHZtHatjHQfN+dlpbx2B6xY4v0cnTSYjgpJ1GxwU88rzxuisLdck5B1g6AcMdEgysWL5KVQpKPJYZ90DBA8d/s3OFPmpp9oN19+oHDb5RF1t2D4zCbwcwtEeSl612YmcZv4e8SCQcTmfqrBW7QpHV4121AWuH088Z74sfECJOsXxt3Oxs2Ezt90rmaEjQNNK45teuSqe6vCmtQqkZG261oh2+UGoUKpMvGdFUTkQertK8FDBHzEG3rwWFVWZsV9gRWdd3Qj6IEk+tF/p2OhGstgF2LV4afcydYMOrswJ2iJ8/Efxus7YUGAgfre39cH/OYJ5fuMmqCEyWI4BxSOuFelkHsvhzpgXYMzCqvgFainAPtWgiP9BIUa/eWMZxJtAJyVw0KVjgcd+ebClQT6VBYdrZhyNvTS91XTGX76G/O+Zlk8fQDfkDIaUosl4Co19DF2gR+PosmpmcDEv00vh7NP+yF6Zsnl50yAMgB9j7y3HeLd9ubTma3HIFZN9E+B063E+16DM0kM+1I8WS0JPTfoPEt4GtdC9SsPTUYHHb1rIRnDuQdqqda+9Hu+xyN2wrGf9zUQyFOrhY70QXMvRr0IBnxLpMTS97IvimUHKAa7+T7lCFyvlHL96s7QIm/xcvkSc2KMZWvYQev5opDoVIkccEBYUUdHe703HkSjR/x/Nyrsp5OCHe9ccYTNefguDgOTIEchOdbqLJUQYkSMrWWaPgh1B3mtty5/lKyK7or+sj9EJisStTMg8zxxSK6DpBPy/RSdhTfKNSUpezQ2ja6EMlCFWH53QoNNMXtBNoiDFfA=="}</script>
 <script>
 (function(){
-  var H="2bea89a49ae0f463aa32710bb5d4d3d2118613e0b822d7fcc6d09ca5c9e402b2",K="gate_"+H.slice(0,8);
-  var g=document.getElementById('_gate');
-  if(!g) return;
-  if(sessionStorage.getItem(K)===H){return;}
-  g.style.display='flex';
-  document.body.style.overflow='hidden';
-  var inp=document.getElementById('_gpw');
-  var btn=document.getElementById('_gbtn');
-  var err=document.getElementById('_gerr');
-  function ok(){g.style.display='none';document.body.style.overflow='';}
-  async function check(){
-    var enc=new TextEncoder().encode(inp.value);
-    var buf=await crypto.subtle.digest('SHA-256',enc);
-    var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-    if(hex===H){sessionStorage.setItem(K,H);ok();}
-    else{err.textContent='Senha incorreta.';inp.value='';inp.focus();}
+  var D=JSON.parse(document.getElementById('_cifra').textContent);
+  var SK='ck_'+D.k;
+  var inp=document.getElementById('_gpw'),btn=document.getElementById('_gbtn'),err=document.getElementById('_gerr');
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function b64e(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+  async function abrir(raw){
+    var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.n)},key,b64(D.c));
+    var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html=await new Response(st).text();
+    document.open();document.write(html);document.close();
   }
-  btn.addEventListener('click',check);
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-  inp.focus();
+  async function derivar(pw){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+    var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(D.s),iterations:D.i},base,256);
+    return new Uint8Array(bits);
+  }
+  async function entrar(){
+    err.textContent='';btn.disabled=true;btn.textContent='Abrindo...';
+    try{
+      var raw=await derivar(inp.value);
+      await abrir(raw);
+      try{localStorage.setItem(SK,b64e(raw));}catch(e){}
+    }catch(e){
+      err.textContent='Senha incorreta.';inp.value='';inp.focus();
+      btn.disabled=false;btn.textContent='Entrar';
+    }
+  }
+  btn.addEventListener('click',entrar);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
+  var guardada=null;try{guardada=localStorage.getItem(SK);}catch(e){}
+  if(guardada){abrir(b64(guardada)).catch(function(){try{localStorage.removeItem(SK);}catch(e){}inp.focus();});}
+  else{inp.focus();}
 })();
 </script>
-<!doctype html><meta charset="utf-8"><title>PCASP — regras de integridade</title>
-<style>body{font:14px Segoe UI,Arial;margin:24px;color:#222}h1{font-size:20px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #ccc;padding-bottom:4px}
-table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ddd;padding:4px 8px;font-size:13px}th{background:#f3f3f3;text-align:left}
-td.n{text-align:right;font-variant-numeric:tabular-nums}.s{color:#fff;padding:1px 8px;border-radius:9px;font-size:12px}.m{color:#666;font-size:12px}</style>
-<h1>PCASP — regras de integridade (MCASP 11ª, Parte IV, 3.5)</h1>
-<p class="m">Competência 12/2026 · lançamentos de 2026-12-01 a 2026-12-24 · gerado em 24/12/2026 10:27.
-Painéis são sempre D-1: dado em movimento não se compara. Somente leitura no Oracle.</p>
-<h2>A. Pares de saldos iguais (classes 5×6 e 7×8)</h2>
-<table><tr><th>Par</th><th>Norma</th><th>Lado 5/7 (D−C)</th><th>Lado 6/8 (D−C)</th><th>Diferença</th><th>UGs fora de zero</th><th>Status</th></tr>
-<tr><td>Classe 7 × 8: 7.1.1 × 8.1.1</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>26.032.714.627,54</td><td class=n>-26.032.714.627,54</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.1.2 × 8.1.2</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>88.527.093.823,45</td><td class=n>-88.527.093.823,45</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.2.1 × 8.2.1</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>75.566.782.761,13</td><td class=n>-75.566.782.761,13</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.2.2 × 8.2.2</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>210.071.010.175,19</td><td class=n>-210.071.010.175,19</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.2.3 × 8.2.3</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>102.638.716.972,02</td><td class=n>-102.638.716.972,02</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.2.4 × 8.2.4</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>2.481.701.726,10</td><td class=n>-2.481.701.726,10</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.2.7 × 8.2.7</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>144.843.076.615,58</td><td class=n>-144.843.076.615,58</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.3.2 × 8.3.2</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>44.306.725.757,26</td><td class=n>-44.306.725.757,26</td><td class=n>-0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.4.1 × 8.4.1</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>948.378.114,92</td><td class=n>-948.378.114,92</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.6.3 × 8.6.3</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>10.453.697.461,48</td><td class=n>-10.453.697.461,48</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.6.4 × 8.6.4</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>29.447.323.305,59</td><td class=n>-29.447.323.305,59</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.8 × 8.8 (custos, grupo inteiro)</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>43.735.540.210,01</td><td class=n>-43.735.540.210,01</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.9.1 × 8.9.1</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>811.499.095,30</td><td class=n>-811.499.095,30</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.9.2 × 8.9.2</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>311.347.047,14</td><td class=n>-311.347.047,14</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.9.3 × 8.9.3</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>2.160.240.612,28</td><td class=n>-2.160.240.612,28</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.9.5 × 8.9.5</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>7.161.171.320,57</td><td class=n>-7.161.171.320,57</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Classe 7 × 8: 7.9.9 × 8.9.9</td><td>MCASP IV 3.5.1 (classes 7 e 8)</td><td class=n>21.568.855.238,91</td><td class=n>-21.568.855.238,91</td><td class=n>-0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Demais contas 5.2.2 × 6.2.2 (4, 5, 7, 8 e 9)</td><td>MCASP IV 3.5.1</td><td class=n>195.102.954.048,28</td><td class=n>-195.102.954.048,28</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Dotação + créditos recebidos × disponível + concedidos (5.2.2.1+5.2.2.2 × 6.2.2.1+6.2.2.2)</td><td>MCASP IV 3.5.3.4</td><td class=n>59.501.345.076,53</td><td class=n>-59.501.345.076,53</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-<tr><td>Previsão da receita × Execução da receita (5.2.1 × 6.2.1)</td><td>MCASP IV 3.5.1</td><td class=n>68.293.064.124,00</td><td class=n>-68.293.064.124,00</td><td class=n>0,00</td><td class=n>0</td><td><span class="s" style="background:#2e7d32">OK</span></td></tr>
-</table>
-<h2>B. Saldo invertido (todas as classes)</h2><p>Conta × UG com saldo contrário à natureza e sem permissão de inversão: <b>5</b> <span class="s" style="background:#c62828">ERRO</span>. Conta corrente: <b>2895</b> itens <span class="s" style="background:#546e7a">INFO</span>.</p>
-<table><tr><th>UG</th><th>Conta</th><th>Nome</th><th>Nat.</th><th>Saldo invertido</th></tr>
-<tr><td>170101</td><td>864919901</td><td>OUTROS INSTRUMENTOS CONGÊNERES A LIBERAR                              </td><td>C</td><td class=n>-81.822.553,92</td></tr>
-<tr><td>160101</td><td>764910300</td><td>TRANSFERÊNCIAS VOLU - ENCAMINHADO PARA DECISÃO DO ORDENADOR DE DESPESA</td><td>D</td><td class=n>-2.550.852,52</td></tr>
-<tr><td>150106</td><td>812310401</td><td>A EXECUTAR                                                            </td><td>C</td><td class=n>-275.447,80</td></tr>
-<tr><td>210101</td><td>811210108</td><td>(-) VALORES DEVOLVIDOS AO GDF                                         </td><td>D</td><td class=n>-213.256,00</td></tr>
-<tr><td>190127</td><td>811911498</td><td>BENS DE USO COMUM DO POVO A CLASSIFICAR                               </td><td>C</td><td class=n>-58.992,27</td></tr>
-</table>
-<p class=m>Conta corrente por classe: classe 5: 3 itens, 268.050,00; classe 6: 8 itens, 26.460,00; classe 7: 2826 itens, 45.153.922,39; classe 8: 58 itens, 87.242.657,65</p>
-<h2>C. Atributo P/F e sistemas contábeis por documento</h2><p>C1 · documentos em que algum sistema (P, F, O, C) não fecha D=C: <b>19</b> <span class="s" style="background:#c62828">ERRO</span><br>C2 · troca P↔F (contas-ponte 727190101/102) sem execução orçamentária: <b>2</b> <span class="s" style="background:#ef6c00">ALERTA</span> · aplicações/resgates do RPPS (esperado): <b>11</b> <span class="s" style="background:#546e7a">INFO</span></p>
-<h3>C1 — sistema que não fecha</h3><table><tr><th>UG</th><th>Documento</th><th>Evento</th><th>Data</th><th>P</th><th>F</th><th>O</th><th>C</th><th>Ponte</th></tr>
-<tr><td>130105</td><td>2026GR30282</td><td>541482</td><td>21/12/2026</td><td class=n>117.311,28</td><td class=n>-117.311,28</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>4.525.429,16</td></tr>
-<tr><td>130105</td><td>2026GR30280</td><td>541482</td><td>21/12/2026</td><td class=n>31.800,00</td><td class=n>-31.800,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>335.230,64</td></tr>
-<tr><td>130105</td><td>2026GR29571</td><td>541482</td><td>11/12/2026</td><td class=n>28.380,00</td><td class=n>-28.380,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>258.488,00</td></tr>
-<tr><td>130105</td><td>2026GR28789</td><td>541482</td><td>03/12/2026</td><td class=n>28.380,00</td><td class=n>-28.380,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>118.838,98</td></tr>
-<tr><td>130105</td><td>2026GR29827</td><td>541482</td><td>15/12/2026</td><td class=n>26.500,00</td><td class=n>-26.500,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>88.085,34</td></tr>
-<tr><td>130105</td><td>2026GR29930</td><td>541482</td><td>16/12/2026</td><td class=n>25.200,00</td><td class=n>-25.200,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>115.377,54</td></tr>
-<tr><td>130105</td><td>2026GR29673</td><td>541482</td><td>14/12/2026</td><td class=n>23.940,00</td><td class=n>-23.940,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>1.003.074,62</td></tr>
-<tr><td>130105</td><td>2026GR29332</td><td>541482</td><td>09/12/2026</td><td class=n>23.850,00</td><td class=n>-23.850,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>2.896.189,70</td></tr>
-<tr><td>130105</td><td>2026GR29191</td><td>541482</td><td>08/12/2026</td><td class=n>23.850,00</td><td class=n>-23.850,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>100.797,52</td></tr>
-<tr><td>130105</td><td>2026GR30444</td><td>541482</td><td>22/12/2026</td><td class=n>23.220,00</td><td class=n>-23.220,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>605.302,06</td></tr>
-<tr><td>130105</td><td>2026GR28908</td><td>541482</td><td>04/12/2026</td><td class=n>21.840,00</td><td class=n>-21.840,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>118.924,58</td></tr>
-<tr><td>130105</td><td>2026GR29958</td><td>541482</td><td>16/12/2026</td><td class=n>20.640,00</td><td class=n>-20.640,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>60.822,74</td></tr>
-<tr><td>130105</td><td>2026GR30017</td><td>541482</td><td>17/12/2026</td><td class=n>18.900,00</td><td class=n>-18.900,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>56.830,78</td></tr>
-<tr><td>130105</td><td>2026GR30216</td><td>541482</td><td>18/12/2026</td><td class=n>10.400,00</td><td class=n>-10.400,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>3.654.996,44</td></tr>
-<tr><td>130105</td><td>2026GR29463</td><td>541482</td><td>10/12/2026</td><td class=n>6.800,00</td><td class=n>-6.800,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>131.658,72</td></tr>
-<tr><td>130105</td><td>2026GR30306</td><td>541482</td><td>21/12/2026</td><td class=n>6.718,54</td><td class=n>-6.718,54</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>143.549,32</td></tr>
-<tr><td>130105</td><td>2026GR30171</td><td>541482</td><td>18/12/2026</td><td class=n>3.870,00</td><td class=n>-3.870,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>17.449.180,46</td></tr>
-<tr><td>130105</td><td>2026GR30080</td><td>541482</td><td>18/12/2026</td><td class=n>874,06</td><td class=n>-874,06</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>123.488,66</td></tr>
-<tr><td>130105</td><td>2026GR30180</td><td>541482</td><td>18/12/2026</td><td class=n>500,00</td><td class=n>-500,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>2.144.600,96</td></tr>
-</table>
-<h3>C2 — ponte sem execução orçamentária</h3><table><tr><th>UG</th><th>Documento</th><th>Evento</th><th>Data</th><th>P</th><th>F</th><th>O</th><th>C</th><th>Ponte</th></tr>
-<tr><td>130101</td><td>2026NS00055</td><td>881883</td><td>15/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>787.653,30</td></tr>
-<tr><td>190125</td><td>2026NL00283</td><td>845077</td><td>11/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>4.023,40</td></tr>
-</table>
-<h3>C2 — aplicações/resgates RPPS (INFO)</h3><table><tr><th>UG</th><th>Documento</th><th>Evento</th><th>Data</th><th>P</th><th>F</th><th>O</th><th>C</th><th>Ponte</th></tr>
-<tr><td>320202</td><td>2026AB00108</td><td>550694</td><td>01/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>183.445.967,66</td></tr>
-<tr><td>320206</td><td>2026AB00209</td><td>550453</td><td>03/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>101.294.899,06</td></tr>
-<tr><td>320206</td><td>2026AB00210</td><td>550694</td><td>07/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>42.218.616,58</td></tr>
-<tr><td>320206</td><td>2026AB00212</td><td>550694</td><td>11/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>20.435.730,26</td></tr>
-<tr><td>320202</td><td>2026AB00104</td><td>550694</td><td>01/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>10.000.000,00</td></tr>
-<tr><td>320206</td><td>2026AB00213</td><td>550453</td><td>18/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>1.773.134,44</td></tr>
-<tr><td>320206</td><td>2026AB00214</td><td>550694</td><td>21/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>1.773.134,44</td></tr>
-<tr><td>320202</td><td>2026AB00109</td><td>550694</td><td>16/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>361.351,00</td></tr>
-<tr><td>320202</td><td>2026AB00110</td><td>550694</td><td>16/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>65.693,08</td></tr>
-<tr><td>320206</td><td>2026AB00211</td><td>550694</td><td>08/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>61.761,28</td></tr>
-<tr><td>320206</td><td>2026AB00208</td><td>550694</td><td>01/12/2026</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>0,00</td><td class=n>1.099,00</td></tr>
-</table>
+</body></html>

@@ -1,447 +1,62 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Legislação — Imóveis GDF</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',sans-serif;font-size:13px;background:#0f1923;color:#d0d8e4;min-height:100vh;display:flex;flex-direction:column}
-/* header */
-#header{background:#0a2540;padding:12px 20px;border-bottom:1px solid #1e3a5f}
-#header h1{font-size:16px;font-weight:700;color:#e2b96a}
-#header .sub{font-size:11px;color:#7a9bb5;margin-top:3px}
-/* tabs */
-#tab-bar{background:#080f1a;padding:0 20px;border-bottom:1px solid #1e3a5f;display:flex;gap:0}
-.tab-btn{padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#7a9bb5;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-.tab-btn:hover{color:#d0d8e4}
-.tab-btn.ativo{color:#e2b96a;border-bottom-color:#e2b96a}
-.tab-pane{display:none;flex:1;flex-direction:column}
-.tab-pane.ativo{display:flex;flex-direction:column}
-/* toolbar */
-.toolbar{background:#0d1f35;padding:10px 20px;border-bottom:1px solid #1e3a5f;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.tf{display:flex;flex-direction:column;gap:3px}
-.tf label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#7a9bb5}
-.tf input,.tf select{background:#0a2540;color:#d0d8e4;border:1px solid #2a4a6f;border-radius:4px;padding:5px 8px;font-size:12px}
-.tf input{width:220px}
-.tf select{min-width:160px}
-.tf input:focus,.tf select:focus{outline:none;border-color:#e2b96a}
-.btn-limpar{padding:5px 14px;background:#0a2540;border:1px solid #2a4a6f;color:#7a9bb5;border-radius:4px;cursor:pointer;font-size:12px;height:30px;align-self:flex-end}
-.btn-limpar:hover{color:#e2b96a;border-color:#e2b96a}
-#modo-consulta{background:#0d2a1e;border:1px solid #1e5a3a;border-radius:6px;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#modo-consulta .lbl{font-size:11px;color:#5c9;font-weight:600;white-space:nowrap}
-#modo-consulta select{background:#0a2540;color:#d0d8e4;border:1px solid #2a4a6f;border-radius:4px;padding:4px 8px;font-size:12px}
-/* stats bar */
-.stats-bar{padding:6px 20px;background:#080f1a;font-size:11px;color:#7a9bb5;border-bottom:1px solid #1e3a5f}
-.stats-bar span{color:#e2b96a;font-weight:600}
-/* content */
-.pane-content{flex:1;overflow-y:auto;padding:16px 20px}
-.cards{display:flex;flex-direction:column;gap:10px}
-/* cards comuns */
-.card{background:#0d1f35;border:1px solid #1e3a5f;border-radius:6px;padding:14px 16px;transition:border-color .2s}
-.card:hover{border-color:#2a5a8f}
-.card.destaque{border-left:3px solid #e2b96a}
-.card-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
-.card-titulo{flex:1;font-size:13px;font-weight:600;color:#e0e8f4;line-height:1.4}
-.card-titulo a{color:#e2b96a;text-decoration:none}
-.card-titulo a:hover{text-decoration:underline}
-.card-titulo .nao-encontrado{color:#6a8a9a}
-.badge-tipo{font-size:10px;padding:2px 8px;border-radius:10px;white-space:nowrap;font-weight:600}
-.bt-Lei{background:#1a3a6e;color:#7ab3ff}
-.bt-Decreto{background:#2a1a5e;color:#b39eff}
-.bt-Portaria{background:#1a3a2e;color:#7adba0}
-.bt-Resolucao{background:#2a2a1e;color:#dbd67a}
-.bt-TCDF{background:#3a1a1a;color:#ff9e9e}
-.bt-Parecer{background:#1e2a3a;color:#9ec8ff}
-.bt-Manual{background:#2a1e1e;color:#e0a07a}
-.bt-Outro{background:#1e1e2a;color:#b0b0d0}
-.card-assunto{font-size:12px;color:#9ab;margin-bottom:8px;line-height:1.5}
-.card-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.badge-status{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
-.bs-vigente{background:#0d3a1a;color:#5c9;border:1px solid #2a6a3a}
-.bs-revogada{background:#3a0d0d;color:#e07a7a;border:1px solid #6a2a2a}
-.bs-desconhecida{background:#1e1e2e;color:#8888aa;border:1px solid #3a3a5a}
-.sits{display:flex;gap:4px;flex-wrap:wrap}
-.badge-sit{font-size:10px;padding:1px 7px;border-radius:10px;background:#0a2540;border:1px solid #2a4a6f;color:#9bc}
-.card-obs{font-size:11px;color:#6a8a9a;margin-top:6px;font-style:italic}
-.card-ano{font-size:11px;color:#5a7a8a}
-.no-results{padding:40px;text-align:center;color:#4a6a7a;font-size:13px}
-/* badge UF */
-.badge-uf{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:700;white-space:nowrap}
-.uf-Federal{background:#1a2e5a;color:#80b0ff;border:1px solid #2a4a8a}
-.uf-TCU{background:#3a1a1e;color:#ff9090;border:1px solid #6a2a2e}
-.uf-STN{background:#1a2e2a;color:#70d0a0;border:1px solid #2a5a4a}
-.uf-estado{background:#1e1e2a;color:#c0b0f0;border:1px solid #3a3a5a}
-/* info barra comparativo */
-.info-bar{background:#0a1e10;border-bottom:1px solid #1a4a2a;padding:8px 20px;font-size:11px;color:#5a9a6a;display:flex;align-items:center;gap:8px}
-.info-bar strong{color:#7acc8a}
-</style>
-</head>
-<body>
-<div id="_gate" style="display:none;position:fixed;inset:0;z-index:9999;
-  background:#0d1b3e;align-items:center;justify-content:center;font-family:'Segoe UI',system-ui,sans-serif">
-  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;
-    padding:40px 48px;min-width:300px;max-width:400px;text-align:center;width:90%">
+<meta name="robots" content="noindex,nofollow">
+<title>Controles Cont&aacute;beis &middot; acesso restrito</title>
+<style>body{margin:0;background:#0d1b3e;font-family:'Segoe UI',system-ui,sans-serif}</style>
+</head><body>
+<div id="_gate" style="position:fixed;inset:0;z-index:9999;background:#0d1b3e;display:flex;
+  align-items:center;justify-content:center">
+  <div style="background:#162550;border:1px solid #1e3267;border-radius:14px;padding:40px 48px;
+    min-width:300px;max-width:400px;text-align:center;width:90%">
     <div style="font-size:30px;margin-bottom:12px">&#128274;</div>
-    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">
-      Controles Cont&aacute;beis</div>
+    <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px">Controles Cont&aacute;beis</div>
     <div style="color:#9ab0cc;font-size:12px;margin-bottom:24px">GDF &middot; CONTDF</div>
-    <input id="_gpw" type="password" placeholder="Senha de acesso"
-      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;
-      background:#0d1b3e;color:#fff;font-size:14px;outline:none;margin-bottom:12px;
-      box-sizing:border-box">
-    <button id="_gbtn"
-      style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
+    <input id="_gpw" type="password" placeholder="Senha de acesso" autocomplete="current-password"
+      style="width:100%;padding:10px 14px;border:1px solid #1e3267;border-radius:8px;background:#0d1b3e;
+      color:#fff;font-size:14px;outline:none;margin-bottom:12px;box-sizing:border-box">
+    <button id="_gbtn" style="width:100%;padding:10px;background:#0090a8;color:#fff;border:none;
       border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>
     <div id="_gerr" style="color:#f87171;font-size:12px;margin-top:10px;min-height:16px"></div>
   </div>
 </div>
+<noscript><p style="color:#fff;text-align:center">Este painel precisa de JavaScript.</p></noscript>
+<script id="_cifra" type="application/json">{"v":1,"k":"b46cdeb46d","i":600000,"s":"zGpooeJQSawaWjF3wkjpJw==","n":"GW2I6wbiB6bbJ7oE","c":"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"}</script>
 <script>
 (function(){
-  var H="2bea89a49ae0f463aa32710bb5d4d3d2118613e0b822d7fcc6d09ca5c9e402b2",K="gate_"+H.slice(0,8);
-  var g=document.getElementById('_gate');
-  if(!g) return;
-  if(sessionStorage.getItem(K)===H){return;}
-  g.style.display='flex';
-  document.body.style.overflow='hidden';
-  var inp=document.getElementById('_gpw');
-  var btn=document.getElementById('_gbtn');
-  var err=document.getElementById('_gerr');
-  function ok(){g.style.display='none';document.body.style.overflow='';}
-  async function check(){
-    var enc=new TextEncoder().encode(inp.value);
-    var buf=await crypto.subtle.digest('SHA-256',enc);
-    var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-    if(hex===H){sessionStorage.setItem(K,H);ok();}
-    else{err.textContent='Senha incorreta.';inp.value='';inp.focus();}
+  var D=JSON.parse(document.getElementById('_cifra').textContent);
+  var SK='ck_'+D.k;
+  var inp=document.getElementById('_gpw'),btn=document.getElementById('_gbtn'),err=document.getElementById('_gerr');
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function b64e(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+  async function abrir(raw){
+    var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.n)},key,b64(D.c));
+    var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html=await new Response(st).text();
+    document.open();document.write(html);document.close();
   }
-  btn.addEventListener('click',check);
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-  inp.focus();
+  async function derivar(pw){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+    var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(D.s),iterations:D.i},base,256);
+    return new Uint8Array(bits);
+  }
+  async function entrar(){
+    err.textContent='';btn.disabled=true;btn.textContent='Abrindo...';
+    try{
+      var raw=await derivar(inp.value);
+      await abrir(raw);
+      try{localStorage.setItem(SK,b64e(raw));}catch(e){}
+    }catch(e){
+      err.textContent='Senha incorreta.';inp.value='';inp.focus();
+      btn.disabled=false;btn.textContent='Entrar';
+    }
+  }
+  btn.addEventListener('click',entrar);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
+  var guardada=null;try{guardada=localStorage.getItem(SK);}catch(e){}
+  if(guardada){abrir(b64(guardada)).catch(function(){try{localStorage.removeItem(SK);}catch(e){}inp.focus();});}
+  else{inp.focus();}
 })();
 </script>
-
-<div id="header">
-  <h1>Legislação — Bens Imóveis GDF</h1>
-  <div class="sub">Catálogo + Comparativo Nacional &nbsp;|&nbsp; Atualizado em 29/12/2026 05:04</div>
-</div>
-
-<div id="tab-bar">
-  <button class="tab-btn ativo" onclick="mudarAba('gdf',this)">GDF</button>
-  <button class="tab-btn" onclick="mudarAba('nacio',this)">Comparativo Nacional</button>
-</div>
-
-<!-- =================== ABA GDF =================== -->
-<div id="pane-gdf" class="tab-pane ativo">
-  <div class="toolbar">
-    <div class="tf">
-      <label>Pesquisa</label>
-      <input type="text" id="g-busca" placeholder="título, assunto, observação..." oninput="filtrarGDF()">
-    </div>
-    <div class="tf">
-      <label>Tipo</label>
-      <select id="g-tipo" onchange="filtrarGDF()">
-        <option value="">Todos os tipos</option><option value="Ato/Decreto">Ato/Decreto</option>
-<option value="Decisão Jurídica">Decisão Jurídica</option>
-<option value="Decisão TCDF">Decisão TCDF</option>
-<option value="Decisão/Nota">Decisão/Nota</option>
-<option value="Decreto">Decreto</option>
-<option value="Decreto/Portaria">Decreto/Portaria</option>
-<option value="Lei">Lei</option>
-<option value="Lei Complementar">Lei Complementar</option>
-<option value="Lei/Decreto">Lei/Decreto</option>
-<option value="Manual">Manual</option>
-<option value="Modelo/Minuta">Modelo/Minuta</option>
-<option value="Outro">Outro</option>
-<option value="Parecer PGDF">Parecer PGDF</option>
-<option value="Portaria">Portaria</option>
-<option value="Resolução">Resolução</option>
-      </select>
-    </div>
-    <div class="tf">
-      <label>Status</label>
-      <select id="g-status" onchange="filtrarGDF()">
-        <option value="">Todos</option>
-        <option value="vigente">Vigente</option>
-        <option value="revogada">Revogada</option>
-        <option value="desconhecida">Desconhecida</option>
-      </select>
-    </div>
-    <button class="btn-limpar" onclick="limparGDF()">Limpar</button>
-    <div id="modo-consulta">
-      <span class="lbl">🔍 Consultar situação:</span>
-      <select id="g-consulta" onchange="consultarGDF()">
-        <option value="">— selecione a situação do imóvel —</option><option value="LRF">LRF</option>
-<option value="aquisição">aquisição</option>
-<option value="baixa patrimonial">baixa patrimonial</option>
-<option value="cessão">cessão</option>
-<option value="competências">competências</option>
-<option value="concessão">concessão</option>
-<option value="construção">construção</option>
-<option value="controle">controle</option>
-<option value="desafetação">desafetação</option>
-<option value="doação">doação</option>
-<option value="imóveis rurais">imóveis rurais</option>
-<option value="manutenção">manutenção</option>
-<option value="mobiliário urbano">mobiliário urbano</option>
-<option value="movimentação">movimentação</option>
-<option value="obras em andamento">obras em andamento</option>
-<option value="ocupação irregular">ocupação irregular</option>
-<option value="permuta">permuta</option>
-<option value="procedimentos">procedimentos</option>
-<option value="registro contábil">registro contábil</option>
-<option value="regularização">regularização</option>
-<option value="reversão">reversão</option>
-<option value="transferência">transferência</option>
-<option value="transparência">transparência</option>
-<option value="uso de logradouros">uso de logradouros</option>
-<option value="uso do solo">uso do solo</option>
-<option value="uso educacional">uso educacional</option>
-<option value="uso especial">uso especial</option>
-<option value="uso público">uso público</option>
-<option value="zoneamento">zoneamento</option>
-      </select>
-    </div>
-  </div>
-  <div class="stats-bar">Exibindo <span id="g-qtd">42</span> de 42 documentos</div>
-  <div class="pane-content"><div class="cards" id="g-cards"></div></div>
-</div>
-
-<!-- =================== ABA NACIONAL =================== -->
-<div id="pane-nacio" class="tab-pane">
-  <div class="info-bar">
-    <strong>ℹ Legislação Federal e Estadual</strong>
-    Itens com borda dourada são referências de destaque. Links abrem o portal oficial externo.
-    Itens marcados como "desconhecida" precisam de verificação de vigência.
-  </div>
-  <div class="toolbar">
-    <div class="tf">
-      <label>Pesquisa</label>
-      <input type="text" id="n-busca" placeholder="título, assunto..." oninput="filtrarNacio()">
-    </div>
-    <div class="tf">
-      <label>Origem / UF</label>
-      <select id="n-uf" onchange="filtrarNacio()">
-        <option value="">Todas</option><option value="Federal">Federal</option>
-<option value="STN">STN</option>
-<option value="TCU">TCU</option>
-<option value="BA">BA</option>
-<option value="GO">GO</option>
-<option value="MG">MG</option>
-<option value="PE">PE</option>
-<option value="RJ">RJ</option>
-<option value="RS">RS</option>
-<option value="SP">SP</option>
-      </select>
-    </div>
-    <div class="tf">
-      <label>Tipo</label>
-      <select id="n-tipo" onchange="filtrarNacio()">
-        <option value="">Todos os tipos</option><option value="Acórdão / Jurisprudência">Acórdão / Jurisprudência</option>
-<option value="Decreto">Decreto</option>
-<option value="Decreto-Lei">Decreto-Lei</option>
-<option value="Lei">Lei</option>
-<option value="Manual/Normativo">Manual/Normativo</option>
-<option value="Resolução / Norma Contábil">Resolução / Norma Contábil</option>
-      </select>
-    </div>
-    <div class="tf">
-      <label>Status</label>
-      <select id="n-status" onchange="filtrarNacio()">
-        <option value="">Todos</option>
-        <option value="vigente">Vigente</option>
-        <option value="revogada">Revogada</option>
-        <option value="desconhecida">Desconhecida</option>
-      </select>
-    </div>
-    <div class="tf">
-      <label>Situação</label>
-      <select id="n-sit" onchange="filtrarNacio()">
-        <option value="">Todas</option><option value="aforamento">aforamento</option>
-<option value="alienação">alienação</option>
-<option value="aquisição">aquisição</option>
-<option value="baixa patrimonial">baixa patrimonial</option>
-<option value="cessão">cessão</option>
-<option value="competências">competências</option>
-<option value="concessão">concessão</option>
-<option value="controle">controle</option>
-<option value="desafetação">desafetação</option>
-<option value="doação">doação</option>
-<option value="movimentação">movimentação</option>
-<option value="obras em andamento">obras em andamento</option>
-<option value="permuta">permuta</option>
-<option value="procedimentos">procedimentos</option>
-<option value="registro contábil">registro contábil</option>
-<option value="regularização">regularização</option>
-<option value="transferência">transferência</option>
-<option value="uso do solo">uso do solo</option>
-<option value="uso especial">uso especial</option>
-<option value="uso público">uso público</option>
-<option value="zoneamento">zoneamento</option>
-      </select>
-    </div>
-    <button class="btn-limpar" onclick="limparNacio()">Limpar</button>
-  </div>
-  <div class="stats-bar">Exibindo <span id="n-qtd">21</span> de 21 documentos</div>
-  <div class="pane-content"><div class="cards" id="n-cards"></div></div>
-</div>
-
-<script>
-var DGDF   = [{"arquivo":"APOSTILA.pdf","titulo":"Apostila de Procedimentos — Bens Imóveis / SISGEPAT","tipo":"Manual","ano":null,"status":"vigente","situacoes":["procedimentos"],"assunto":"Manual interno de procedimentos para controle patrimonial de imóveis no SISGEPAT","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/APOSTILA.pdf","url_ext":""},{"arquivo":"Altera a Lei das Igrejas.pdf","titulo":"Alteração da Lei das Igrejas","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["cessão","uso especial"],"assunto":"Altera lei que disciplina o uso de imóveis públicos por igrejas","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Altera a Lei das Igrejas.pdf","url_ext":""},{"arquivo":"Aquisição de lote no Gama para funcionamento da Agência de Atendimento da Receita.PDF","titulo":"Autorização para aquisição de lote no Gama — Receita","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["aquisição"],"assunto":"Autoriza a aquisição de lote no Gama para funcionamento de agência da Receita do DF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Aquisição de lote no Gama para funcionamento da Agência de Atendimento da Receita.PDF","url_ext":""},{"arquivo":"BAIXA DE ABRIGO DE PASSAGEIROS DA RA XXI.PDF","titulo":"Baixa de Abrigo de Passageiros — RA XXI","tipo":"Ato/Decreto","ano":null,"status":"desconhecida","situacoes":["baixa patrimonial"],"assunto":"Determina a baixa patrimonial de abrigos de passageiros na RA XXI (Riacho Fundo II)","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/BAIXA DE ABRIGO DE PASSAGEIROS DA RA XXI.PDF","url_ext":""},{"arquivo":"Competência delegada ao Secretário de Fazenda.pdf","titulo":"Competência delegada ao Secretário de Fazenda","tipo":"Decreto","ano":null,"status":"desconhecida","situacoes":["competências"],"assunto":"Delega competências ao Secretário de Fazenda em matéria de bens imóveis","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Competência delegada ao Secretário de Fazenda.pdf","url_ext":""},{"arquivo":"Criação do Parque Ecológico Sementes do Itapoã.pdf","titulo":"Decreto nº 35.508/2014 — Criação do Parque Ecológico Sementes do Itapoã","tipo":"Decreto","ano":2014,"status":"vigente","situacoes":["desafetação","uso público"],"assunto":"Cria o Parque Ecológico Sementes do Itapoã — desafeta área pública para uso ambiental","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/77013/Decreto_35508_05_06_2014.html","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Criação do Parque Ecológico Sementes do Itapoã.pdf"},{"arquivo":"DECISÃO PROCAD -  TERMO DE CESSÃO DE USO.pdf","titulo":"Decisão PROCAD — Termo de Cessão de Uso","tipo":"Decisão Jurídica","ano":null,"status":"vigente","situacoes":["cessão"],"assunto":"Orienta sobre a formalização de Termo de Cessão de Uso de imóveis públicos","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/DECISÃO PROCAD -  TERMO DE CESSÃO DE USO.pdf","url_ext":""},{"arquivo":"DECRETO DE COMPETÊNCIA DO CONTROLE INTERNO.pdf","titulo":"Decreto de Competência do Controle Interno","tipo":"Decreto","ano":null,"status":"desconhecida","situacoes":["competências","controle"],"assunto":"Define competências do Controle Interno (CONTDF) em matéria de patrimônio","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/DECRETO DE COMPETÊNCIA DO CONTROLE INTERNO.pdf","url_ext":""},{"arquivo":"DECRETO Nº 16.109-94.doc","titulo":"Decreto nº 16.109/1994 — Administração de Bens Imóveis","tipo":"Decreto","ano":1994,"status":"desconhecida","situacoes":["competências","procedimentos"],"assunto":"Disciplina a administração de bens imóveis do GDF — decreto de 1994, verificar se foi revogado.","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/27086/Decreto_16109_01_12_1994.html","obs":"Arquivo em formato .doc. Verificar vigência no SINJ (consta como 'Alterado').","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/DECRETO Nº 16.109-94.doc"},{"arquivo":"DECRETO QUE DELEGA COMPETENCIA A CODHAB PARA REVERSÃO, PERMUTA, DOAÇÃO DE IMÓVEIS.pdf","titulo":"Decreto de Delegação de Competência à CODHAB — Reversão, Permuta e Doação","tipo":"Decreto","ano":null,"status":"desconhecida","situacoes":["reversão","permuta","doação"],"assunto":"Delega à CODHAB competência para processar reversão, permuta e doação de imóveis do GDF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/DECRETO QUE DELEGA COMPETENCIA A CODHAB PARA REVERSÃO, PERMUTA, DOAÇÃO DE IMÓVEIS.pdf","url_ext":""},{"arquivo":"Decisão 6300 - lei de responsabilidade fiscal.pdf","titulo":"Decisão TCDF nº 6.300 — Lei de Responsabilidade Fiscal","tipo":"Decisão TCDF","ano":null,"status":"vigente","situacoes":["manutenção","controle","LRF"],"assunto":"TCDF orienta sobre obrigações patrimoniais decorrentes da Lei de Responsabilidade Fiscal","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Decisão 6300 - lei de responsabilidade fiscal.pdf","url_ext":""},{"arquivo":"Decisão TCDF 2876 2003 Obrigatoriedade de Registro de Obras em Andamento e Imóveis a Regularizar.pdf","titulo":"Decisão TCDF nº 2.876/2003 — Registro de Obras em Andamento e Imóveis a Regularizar","tipo":"Decisão TCDF","ano":2003,"status":"vigente","situacoes":["obras em andamento","regularização","registro contábil"],"assunto":"TCDF torna obrigatório o registro no SISGEPAT de obras em andamento e imóveis a regularizar (cód. 90 e 91)","obs":"Fundamento legal para os códigos 90 e 91 no SISGEPAT","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Decisão TCDF 2876 2003 Obrigatoriedade de Registro de Obras em Andamento e Imóveis a Regularizar.pdf","url_ext":""},{"arquivo":"Decisão do Tribunal de Contas Sobre a Lei de Responsabilidade Fiscal acerca da nao manutenção dos imóveis.pdf","titulo":"Decisão TCDF — LRF e Não Manutenção dos Imóveis","tipo":"Decisão TCDF","ano":null,"status":"vigente","situacoes":["manutenção","LRF"],"assunto":"TCDF sobre a infração à LRF decorrente da não manutenção adequada dos imóveis públicos","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Decisão do Tribunal de Contas Sobre a Lei de Responsabilidade Fiscal acerca da nao manutenção dos imóveis.pdf","url_ext":""},{"arquivo":"Decreto de autorização do Secretário de Governo.pdf","titulo":"Decreto de Autorização ao Secretário de Governo","tipo":"Decreto","ano":null,"status":"desconhecida","situacoes":["competências"],"assunto":"Delega ou autoriza competências ao Secretário de Governo em matéria de imóveis","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Decreto de autorização do Secretário de Governo.pdf","url_ext":""},{"arquivo":"Decreto que permite a construção de subsolos para garagem no Setor de Clubes Sul.pdf","titulo":"Decreto — Construção de Subsolos para Garagem no Setor de Clubes Sul","tipo":"Decreto","ano":null,"status":"desconhecida","situacoes":["construção","uso especial"],"assunto":"Permite a construção de subsolos para garagem em imóveis do Setor de Clubes Sul","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Decreto que permite a construção de subsolos para garagem no Setor de Clubes Sul.pdf","url_ext":""},{"arquivo":"Desafetação de áreas e autoriza o governo a arcar com as despesas de alguns patrimonios.pdf","titulo":"Desafetação de Áreas — Autorização de Despesas Patrimoniais","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["desafetação"],"assunto":"Desafeta áreas públicas e autoriza o GDF a arcar com despesas de alguns patrimônios","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Desafetação de áreas e autoriza o governo a arcar com as despesas de alguns patrimonios.pdf","url_ext":""},{"arquivo":"LDO 2014.pdf","titulo":"LDO 2014 — Lei de Diretrizes Orçamentárias","tipo":"Lei","ano":2014,"status":"desconhecida","situacoes":[],"assunto":"Lei de Diretrizes Orçamentárias do GDF para o exercício de 2014","obs":"Verificar dispositivo específico sobre patrimônio imobiliário","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/LDO 2014.pdf","url_ext":""},{"arquivo":"LEI QUE DOA IMÓVEL EM BRAZLÂNDIA PARA A EMATER.pdf","titulo":"Lei de Doação de Imóvel em Brazlândia para a EMATER","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["doação"],"assunto":"Autoriza a doação de imóvel localizado em Brazlândia à EMATER-DF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/LEI QUE DOA IMÓVEL EM BRAZLÂNDIA PARA A EMATER.pdf","url_ext":""},{"arquivo":"LOTES DE ÁGUAS CLARAS.pdf","titulo":"Lotes de Águas Claras","tipo":"Outro","ano":null,"status":"desconhecida","situacoes":[],"assunto":"Documentação relativa a lotes em Águas Claras — verificar conteúdo","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/LOTES DE ÁGUAS CLARAS.pdf","url_ext":""},{"arquivo":"Lei 324 1992 Institui o serviço de Bancas de Jornais e Revistas.pdf","titulo":"Lei nº 324/1992 — Bancas de Jornais e Revistas","tipo":"Lei","ano":1992,"status":"desconhecida","situacoes":["concessão","uso de logradouros"],"assunto":"Institui o serviço de bancas de jornais e revistas no DF — disciplina o uso de espaço público","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/48322/Lei_324_30_09_1992.html","obs":"Verificar vigência — pode ter sido alterada.","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Lei 324 1992 Institui o serviço de Bancas de Jornais e Revistas.pdf"},{"arquivo":"Lei de extinção do IDHAB.pdf","titulo":"Lei de Extinção do IDHAB","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["reversão","transferência"],"assunto":"Extingue o IDHAB e disciplina a transferência de seu acervo imobiliário","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Lei de extinção do IDHAB.pdf","url_ext":""},{"arquivo":"MINUTA DE ESCRITURA PÚBLICA DE DOAÇÃO.pdf","titulo":"Minuta de Escritura Pública de Doação","tipo":"Modelo/Minuta","ano":null,"status":"vigente","situacoes":["doação"],"assunto":"Modelo de escritura pública para formalização de doação de imóvel pelo GDF","obs":"Documento de referência — confirmar se ainda é o modelo vigente","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/MINUTA DE ESCRITURA PÚBLICA DE DOAÇÃO.pdf","url_ext":""},{"arquivo":"PDOT.pdf","titulo":"PDOT — Lei Complementar nº 854/2012 (atualização LC 803/2009)","tipo":"Lei Complementar","ano":2012,"status":"vigente","situacoes":["uso do solo","zoneamento","desafetação"],"assunto":"Define o ordenamento territorial do DF, zoneamento e destinação de áreas públicas. LC 854/2012 atualizou a LC 803/2009.","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/72806/Lei_Complementar_854_15_10_2012.html","obs":"Versão original (LC 803/2009) consta como Revogada no SINJ — a vigente é a LC 854/2012.","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/PDOT.pdf"},{"arquivo":"PORTARIA 202 DE 26 09 2013.pdf","titulo":"Portaria nº 202, de 26/09/2013","tipo":"Portaria","ano":2013,"status":"desconhecida","situacoes":[],"assunto":"Portaria de 2013 — verificar dispositivos relativos a imóveis","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/PORTARIA 202 DE 26 09 2013.pdf","url_ext":""},{"arquivo":"Parecer 0001 2013 PROMAI PGDF Transferência de Imóveis.pdf","titulo":"Parecer PROMAI/PGDF nº 0001/2013 — Transferência de Imóveis","tipo":"Parecer PGDF","ano":2013,"status":"vigente","situacoes":["transferência","movimentação"],"assunto":"Orienta sobre os procedimentos legais para transferência de imóveis entre órgãos do GDF","obs":"Fundamental para processos de movimentação patrimonial","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Parecer 0001 2013 PROMAI PGDF Transferência de Imóveis.pdf","url_ext":""},{"arquivo":"Pareceres Procuradoria-Geral do DF/PGCONS.0091.2025SEI.pdf","titulo":"Parecer PGCONS nº 0091/2025 — PGDF","tipo":"Parecer PGDF","ano":2025,"status":"vigente","situacoes":[],"assunto":"Parecer da Procuradoria-Geral de 2025 — verificar conteúdo para classificar situações","obs":"Documento recente (2025)","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Pareceres Procuradoria-Geral do DF/PGCONS.0091.2025SEI.pdf","url_ext":""},{"arquivo":"Pareceres Procuradoria-Geral do DF/Parecer 001_2013 PROMAI PGDF ( Movimentação de Imóveis).pdf","titulo":"Parecer PROMAI/PGDF nº 001/2013 — Movimentação de Imóveis","tipo":"Parecer PGDF","ano":2013,"status":"vigente","situacoes":["movimentação","transferência"],"assunto":"Orienta sobre formalidades e requisitos legais para movimentação de imóveis públicos","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Pareceres Procuradoria-Geral do DF/Parecer 001_2013 PROMAI PGDF ( Movimentação de Imóveis).pdf","url_ext":""},{"arquivo":"Pareceres Procuradoria-Geral do DF/Parecer 468_2013 PROCAD PGDF Compl Parecer PROMAI PGDF 0001 2013 Permitida cessão quando inviável movimentação.pdf","titulo":"Parecer PROCAD/PGDF nº 468/2013 — Cessão Permitida quando Inviável Movimentação","tipo":"Parecer PGDF","ano":2013,"status":"vigente","situacoes":["cessão","movimentação"],"assunto":"Complementa o Parecer PROMAI 001/2013: permite a cessão de uso quando a movimentação patrimonial for inviável","obs":"Citar junto ao Parecer 001/2013","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Pareceres Procuradoria-Geral do DF/Parecer 468_2013 PROCAD PGDF Compl Parecer PROMAI PGDF 0001 2013 Permitida cessão quando inviável movimentação.pdf","url_ext":""},{"arquivo":"REGULAMENTA O ACESSO A INFORMAÇÕES DO DISTRITO FEDERAL.pdf","titulo":"Lei nº 4.990/2012 — Acesso à Informação no DF (LAI-DF)","tipo":"Lei","ano":2012,"status":"vigente","situacoes":["transparência"],"assunto":"Regula o acesso a informações no Distrito Federal — base da transparência patrimonial.","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/72983/Lei_4990_12_12_2012.html","obs":"O arquivo pode ser o decreto regulamentador. A lei-mãe é a Lei 4.990/2012.","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/REGULAMENTA O ACESSO A INFORMAÇÕES DO DISTRITO FEDERAL.pdf"},{"arquivo":"REGULARIZAÇÃO DOS IMÓVEIS RURAIS.pdf","titulo":"Regularização dos Imóveis Rurais","tipo":"Lei/Decreto","ano":null,"status":"desconhecida","situacoes":["regularização","imóveis rurais"],"assunto":"Disciplina os procedimentos para regularização de imóveis rurais no DF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/REGULARIZAÇÃO DOS IMÓVEIS RURAIS.pdf","url_ext":""},{"arquivo":"RESOLUÇÃO 217 DA TERRACAP.pdf","titulo":"Resolução nº 217 da TERRACAP","tipo":"Resolução","ano":null,"status":"desconhecida","situacoes":[],"assunto":"Resolução da TERRACAP — verificar conteúdo para classificar situações","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/RESOLUÇÃO 217 DA TERRACAP.pdf","url_ext":""},{"arquivo":"Resolução 217_2006 CONAD.pdf","titulo":"Resolução nº 217/2006 — CONAD","tipo":"Resolução","ano":2006,"status":"desconhecida","situacoes":[],"assunto":"Resolução do CONAD de 2006 — verificar conteúdo e vigência","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/Resolução 217_2006 CONAD.pdf","url_ext":""},{"arquivo":"autorização para compra de imóvel pela Secretaria de Saúde.pdf","titulo":"Autorização para Compra de Imóvel pela Secretaria de Saúde","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["aquisição"],"assunto":"Autoriza a Secretaria de Saúde do DF a adquirir imóvel para suas atividades","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/autorização para compra de imóvel pela Secretaria de Saúde.pdf","url_ext":""},{"arquivo":"decisão sobre cessao de uso dos lotes invadidos.txt","titulo":"Decisão sobre Cessão de Uso de Lotes Invadidos","tipo":"Decisão/Nota","ano":null,"status":"desconhecida","situacoes":["cessão","ocupação irregular"],"assunto":"Orientação sobre cessão de uso em lotes com ocupação irregular","obs":"Arquivo em formato .txt","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/decisão sobre cessao de uso dos lotes invadidos.txt","url_ext":""},{"arquivo":"desafeta áreas públicas.pdf","titulo":"Desafetação de Áreas Públicas","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["desafetação"],"assunto":"Desafeta áreas públicas do DF para fins específicos","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/desafeta áreas públicas.pdf","url_ext":""},{"arquivo":"dispensa Alvará de Construção e Habite-se para Mobiliário Urbano com mais de 5 anos.pdf","titulo":"Dispensa de Alvará de Construção e Habite-se — Mobiliário Urbano com mais de 5 anos","tipo":"Lei/Decreto","ano":null,"status":"desconhecida","situacoes":["construção","regularização","mobiliário urbano"],"assunto":"Dispensa alvará de construção e habite-se para mobiliário urbano com mais de 5 anos de existência","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/dispensa Alvará de Construção e Habite-se para Mobiliário Urbano com mais de 5 anos.pdf","url_ext":""},{"arquivo":"lei que autoriza a utilização dos espaços em bens imóveis as associações de servidores.pdf","titulo":"Lei — Uso de Espaços em Imóveis Públicos por Associações de Servidores","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["cessão","uso especial"],"assunto":"Autoriza a utilização de espaços em bens imóveis do GDF por associações de servidores","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/lei que autoriza a utilização dos espaços em bens imóveis as associações de servidores.pdf","url_ext":""},{"arquivo":"lei_4056 abrigo de táxi.pdf","titulo":"Lei nº 4.056/2007 — Abrigo de Táxi","tipo":"Lei","ano":2007,"status":"revogada","situacoes":["concessão","uso de logradouros"],"assunto":"Dispõe sobre o serviço de táxi e abrigos no DF — uso de espaço público. Consta como revogada no SINJ.","url_ext":"https://www.sinj.df.gov.br/sinj/Norma/56585/Lei_4056_13_12_2007.html","obs":"Consta como Revogada no SINJ-DF — verificar lei substituta.","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/lei_4056 abrigo de táxi.pdf"},{"arquivo":"muda a regional das escolas.pdf","titulo":"Mudança de Regional das Escolas","tipo":"Lei/Decreto","ano":null,"status":"desconhecida","situacoes":["transferência","uso educacional"],"assunto":"Altera a vinculação regional de escolas públicas do DF — pode implicar movimentação de imóveis","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/muda a regional das escolas.pdf","url_ext":""},{"arquivo":"ocupação de logradouros públicos.pdf","titulo":"Ocupação de Logradouros Públicos","tipo":"Lei/Decreto","ano":null,"status":"desconhecida","situacoes":["uso de logradouros","concessão"],"assunto":"Disciplina as condições para ocupação de logradouros públicos no DF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/ocupação de logradouros públicos.pdf","url_ext":""},{"arquivo":"permuta de imóvel.pdf","titulo":"Permuta de Imóvel","tipo":"Lei","ano":null,"status":"desconhecida","situacoes":["permuta"],"assunto":"Autoriza ou disciplina permuta de imóvel público do GDF","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/permuta de imóvel.pdf","url_ext":""},{"arquivo":"regimento interno da SEDHAB.pdf","titulo":"Regimento Interno da SEDHAB","tipo":"Decreto/Portaria","ano":null,"status":"desconhecida","situacoes":["competências"],"assunto":"Define a estrutura e competências da Secretaria de Habitação do DF (SEDHAB) em matéria imobiliária","obs":"","existe":true,"url":"../lançamento controle obras SISGEPAT/LEGISLAÇÃO/regimento interno da SEDHAB.pdf","url_ext":""}];
-var DNACIO = [{"uf":"Federal","titulo":"Decreto-Lei nº 9.760/1946 — Bens Imóveis da União","tipo":"Decreto-Lei","ano":1946,"status":"vigente","situacoes":["regularização","cessão","uso público","competências"],"assunto":"Legislação fundamental sobre bens imóveis da União — base para regulamentações estaduais. Disciplina discriminação, incorporação, alienação, locação e cessão de imóveis públicos.","url":"https://www.planalto.gov.br/ccivil_03/decreto-lei/del9760.htm","destaque":true,"obs":"Lei fundadora do regime jurídico dos imóveis públicos no Brasil. Muitas legislações estaduais replicam sua estrutura."},{"uf":"Federal","titulo":"Lei nº 9.636/1998 — Regularização, Administração, Aforamento e Alienação de Bens da União","tipo":"Lei","ano":1998,"status":"vigente","situacoes":["regularização","alienação","cessão","aforamento","competências"],"assunto":"Dispõe sobre a regularização, administração, aforamento e alienação de bens imóveis de domínio da União. Referência para legislações estaduais equivalentes.","url":"https://www.planalto.gov.br/ccivil_03/leis/l9636.htm","destaque":true,"obs":"O GDF não tem equivalente direto — a gestão é feita por decretos e resoluções da TERRACAP e CONTDF."},{"uf":"Federal","titulo":"Lei nº 11.481/2007 — Regularização Fundiária em Imóveis da União","tipo":"Lei","ano":2007,"status":"vigente","situacoes":["regularização","uso público"],"assunto":"Medidas para regularização fundiária do interesse social em imóveis da União. Facilita titulação de ocupações de interesse social.","url":"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11481.htm","destaque":false,"obs":""},{"uf":"Federal","titulo":"Lei nº 14.133/2021 — Nova Lei de Licitações e Contratos","tipo":"Lei","ano":2021,"status":"vigente","situacoes":["aquisição","alienação","permuta","concessão"],"assunto":"Disciplina licitações e contratos administrativos. Inclui regras para alienação, locação, permuta e concessão de bens imóveis públicos.","url":"https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm","destaque":true,"obs":"Substituiu a Lei 8.666/1993. Aplicável nas compras e alienações de imóveis por todos os entes."},{"uf":"Federal","titulo":"Lei nº 8.987/1995 — Regime de Concessão e Permissão","tipo":"Lei","ano":1995,"status":"vigente","situacoes":["concessão","uso especial","cessão"],"assunto":"Dispõe sobre o regime de concessão e permissão da prestação de serviços públicos e uso de bens públicos.","url":"https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm","destaque":false,"obs":""},{"uf":"Federal","titulo":"Lei nº 10.257/2001 — Estatuto da Cidade","tipo":"Lei","ano":2001,"status":"vigente","situacoes":["uso do solo","regularização","desafetação","uso especial"],"assunto":"Regulamenta o art. 182 da CF — política urbana. Institui usucapião especial urbano, concessão de uso especial para moradia, direito de preempção e outros instrumentos.","url":"https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm","destaque":false,"obs":"Relevante para imóveis em zona urbana com ocupação irregular."},{"uf":"Federal","titulo":"Lei nº 13.465/2017 — Regularização Fundiária Urbana (REURB)","tipo":"Lei","ano":2017,"status":"vigente","situacoes":["regularização","uso público","uso do solo"],"assunto":"Institui a REURB — regularização fundiária urbana e rural. Define procedimentos para regularizar assentamentos urbanos em áreas públicas e privadas.","url":"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13465.htm","destaque":true,"obs":"Principal norma federal de regularização fundiária. Adotada com variações por SP, MG, GO e outros estados."},{"uf":"Federal","titulo":"Decreto nº 99.658/1990 — Reaproveitamento, Movimentação, Alienação e Descarte de Bens","tipo":"Decreto","ano":1990,"status":"vigente","situacoes":["baixa patrimonial","alienação","movimentação","transferência"],"assunto":"Regulamenta o reaproveitamento, movimentação, alienação e descarte de bens móveis e imóveis no âmbito federal.","url":"https://www.planalto.gov.br/ccivil_03/decreto/d99658.htm","destaque":false,"obs":"Base para regulamentações equivalentes no DF (CONTDF) e outros estados."},{"uf":"Federal","titulo":"Lei nº 6.766/1979 — Parcelamento do Solo Urbano","tipo":"Lei","ano":1979,"status":"vigente","situacoes":["uso do solo","zoneamento","regularização"],"assunto":"Dispõe sobre o parcelamento do solo urbano — loteamentos, desmembramentos e condições para regularização de áreas.","url":"https://www.planalto.gov.br/ccivil_03/leis/l6766.htm","destaque":false,"obs":""},{"uf":"SP","titulo":"Lei Estadual nº 10.575/2000 — Gestão de Bens Imóveis do Estado de SP","tipo":"Lei","ano":2000,"status":"vigente","situacoes":["cessão","alienação","permuta","doação","competências"],"assunto":"Disciplina a gestão do patrimônio imobiliário do Estado de São Paulo: cessão de uso, permuta, doação, alienação e regularização. Referência de boas práticas pela abrangência.","url":"https://www.al.sp.gov.br/repositorio/legislacao/lei/2000/lei-10575-13.11.2000.html","destaque":true,"obs":"Boa referência comparativa: SP centraliza gestão na SPU estadual e exige inventário atualizado anualmente. O DF não tem lei equivalente — a gestão é pulverizada."},{"uf":"SP","titulo":"Decreto Estadual nº 56.355/2010 — REURB em SP","tipo":"Decreto","ano":2010,"status":"desconhecida","situacoes":["regularização","uso do solo"],"assunto":"Programa estadual de regularização fundiária em áreas públicas e privadas no Estado de São Paulo.","url":"https://www.al.sp.gov.br/","destaque":false,"obs":"Verificar situação atual — pode ter sido atualizado pela Lei 13.465/2017."},{"uf":"MG","titulo":"Lei Estadual nº 14.310/2002 — Código de Meio Ambiente e Patrimônio de MG (arts. de imóveis)","tipo":"Lei","ano":2002,"status":"desconhecida","situacoes":["uso público","desafetação"],"assunto":"Inclui dispositivos sobre preservação de imóveis de interesse patrimonial cultural e ambiental — gestão diferenciada de bens tombados.","url":"https://www.almg.gov.br/","destaque":false,"obs":"Consultar portal da ALMG para verificar artigos específicos sobre imóveis públicos."},{"uf":"MG","titulo":"Decreto Estadual nº 46.179/2013 — Gestão do Patrimônio Imobiliário de MG","tipo":"Decreto","ano":2013,"status":"vigente","situacoes":["cessão","transferência","regularização","competências"],"assunto":"Disciplina os procedimentos de gestão do patrimônio imobiliário estadual de MG: cessão de uso, afetação, desafetação e movimentação entre órgãos.","url":"https://www.almg.gov.br/","destaque":true,"obs":"Referência positiva: MG exige conciliação anual entre o inventário físico e o SIAFI estadual (prática semelhante ao que fazemos com SIGGO × SISGEPAT)."},{"uf":"GO","titulo":"Lei Estadual nº 18.360/2013 — Gestão de Bens Patrimoniais de GO","tipo":"Lei","ano":2013,"status":"vigente","situacoes":["cessão","doação","permuta","alienação","competências"],"assunto":"Regulamenta a gestão do patrimônio imobiliário do Estado de Goiás. Inclui regras para doação, permuta, cessão onerosa e gratuita, e afetação.","url":"https://legisla.casacivil.go.gov.br/","destaque":true,"obs":"Goiás adotou regime próximo ao proposto pela STN: conciliação mensal obrigatória entre SIAFEM e sistema patrimonial. Boa referência para o GDF."},{"uf":"RJ","titulo":"Lei Estadual nº 7.053/2015 — Regularização Fundiária RJ","tipo":"Lei","ano":2015,"status":"desconhecida","situacoes":["regularização","uso do solo"],"assunto":"Institui programa de regularização fundiária em imóveis do Estado do Rio de Janeiro.","url":"https://www.alerj.rj.gov.br/","destaque":false,"obs":"Verificar se foi atualizada pela Lei federal 13.465/2017."},{"uf":"RS","titulo":"Decreto Estadual nº 36.601/1996 — Patrimônio Imobiliário do RS","tipo":"Decreto","ano":1996,"status":"desconhecida","situacoes":["cessão","transferência","competências"],"assunto":"Disciplina a gestão dos bens imóveis do Estado do Rio Grande do Sul — cessão de uso, afetação e incorporação.","url":"https://www.al.rs.gov.br/","destaque":false,"obs":"Decreto antigo — verificar atualizações. RS tem histórico de controle patrimonial robusto via TCE-RS."},{"uf":"PE","titulo":"Lei Estadual nº 15.029/2013 — Gestão Patrimonial de PE","tipo":"Lei","ano":2013,"status":"desconhecida","situacoes":["alienação","cessão","permuta"],"assunto":"Dispõe sobre alienação, cessão, permuta e locação de bens imóveis do Estado de Pernambuco.","url":"https://legis.alepe.pe.gov.br/","destaque":false,"obs":""},{"uf":"BA","titulo":"Lei Estadual nº 9.433/2005 — Licitações e Contratos da BA (art. sobre imóveis)","tipo":"Lei","ano":2005,"status":"desconhecida","situacoes":["aquisição","alienação","concessão"],"assunto":"Lei estadual da Bahia que antecipou a reforma das licitações e inclui dispositivos sobre gestão de imóveis públicos.","url":"https://www.al.ba.gov.br/","destaque":false,"obs":"Verificar compatibilidade com Lei federal 14.133/2021."},{"uf":"TCU","titulo":"Acórdão TCU nº 2.622/2015 — Gestão de Imóveis Públicos","tipo":"Acórdão / Jurisprudência","ano":2015,"status":"vigente","situacoes":["regularização","controle","registro contábil","procedimentos"],"assunto":"TCU determina regularização e conciliação do patrimônio imobiliário da União. Estabelece parâmetros de controle que influenciam TCEs estaduais — inclusive o TCDF.","url":"https://pesquisa.apps.tcu.gov.br/","destaque":true,"obs":"Referência usada pelo TCDF em suas decisões sobre patrimônio. Exige conciliação contábil e física dos imóveis."},{"uf":"STN","titulo":"Manual de Contabilidade Aplicada ao Setor Público (MCASP) — Parte II: Patrimônio","tipo":"Manual/Normativo","ano":2023,"status":"vigente","situacoes":["registro contábil","procedimentos","obras em andamento","regularização"],"assunto":"Define os critérios contábeis para reconhecimento, mensuração e evidenciação dos bens imóveis públicos. Vinculante para todos os entes federados.","url":"https://www.gov.br/tesouro-nacional/pt-br/contabilidade-e-custos/padrao-contabil-para-o-setor-publico/manual-de-contabilidade-aplicada-ao-setor-publico","destaque":true,"obs":"Fundamento técnico-contábil para o SIGGO e para a conciliação SIGGO × SISGEPAT. A conta 1232 e os códigos 90/91 seguem este manual."},{"uf":"STN","titulo":"Resolução CFC nº 1.137/2008 — Norma Brasileira de Contabilidade do Setor Público — NBC T SP 16.10 (Avaliação e Mensuração de Ativos e Passivos em Entidades do Setor Público)","tipo":"Resolução / Norma Contábil","ano":2008,"status":"desconhecida","situacoes":["registro contábil","procedimentos"],"assunto":"Norma contábil sobre avaliação e mensuração de ativos — inclui critérios para imóveis públicos. Substituída pelas Normas Brasileiras de Contabilidade Aplicadas ao Setor Público (NBCASP).","url":"https://cfc.org.br/","destaque":false,"obs":"Verificar se foi atualizada — as NBC TSP revisadas podem ter substituído esta norma."}];
-var SITS   = ["LRF", "aquisição", "baixa patrimonial", "cessão", "competências", "concessão", "construção", "controle", "desafetação", "doação", "imóveis rurais", "manutenção", "mobiliário urbano", "movimentação", "obras em andamento", "ocupação irregular", "permuta", "procedimentos", "registro contábil", "regularização", "reversão", "transferência", "transparência", "uso de logradouros", "uso do solo", "uso educacional", "uso especial", "uso público", "zoneamento"];
-
-// ---- utilitários ----
-function _e(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-
-function tipoBadgeClass(t){
-  if(!t) return 'bt-Outro';
-  t=t.toLowerCase();
-  if(t.includes('lei')) return 'bt-Lei';
-  if(t.includes('decreto')) return 'bt-Decreto';
-  if(t.includes('portaria')) return 'bt-Portaria';
-  if(t.includes('resolu')) return 'bt-Resolucao';
-  if(t.includes('tcdf')||t.includes('tcu')) return 'bt-TCDF';
-  if(t.includes('parecer')) return 'bt-Parecer';
-  if(t.includes('manual')||t.includes('minuta')||t.includes('normativo')) return 'bt-Manual';
-  if(t.includes('decis')||t.includes('acord')) return 'bt-TCDF';
-  return 'bt-Outro';
-}
-
-function ufBadgeClass(uf){
-  if(uf==='Federal') return 'uf-Federal';
-  if(uf==='TCU') return 'uf-TCU';
-  if(uf==='STN') return 'uf-STN';
-  return 'uf-estado';
-}
-
-// ---- card GDF ----
-function renderCardGDF(it){
-  var ext=(it.arquivo||'').split('.').pop().toLowerCase();
-  var icon=ext==='pdf'?'📄':ext==='txt'?'📝':ext==='doc'||ext==='docx'?'📋':'📎';
-  // Preferir link externo (SINJ/TCDF) quando disponível; fallback = arquivo local
-  var linkPrincipal='';
-  if(it.url_ext){
-    linkPrincipal='<a href="'+_e(it.url_ext)+'" target="_blank" rel="noopener">🔗 '+_e(it.titulo)+'</a>';
-    if(it.existe) linkPrincipal+=' <a href="'+it.url+'" target="_blank" title="Abrir arquivo local" style="font-size:10px;color:#9ab;margin-left:6px">'+icon+'local</a>';
-  } else if(it.existe) {
-    linkPrincipal='<a href="'+it.url+'" target="_blank">'+icon+' '+_e(it.titulo)+'</a>';
-  } else {
-    linkPrincipal='<span class="nao-encontrado" title="Arquivo não encontrado e sem link externo">⚠ '+_e(it.titulo)+'</span>';
-  }
-  var link=linkPrincipal;
-  var bc=tipoBadgeClass(it.tipo);
-  var sc='bs-'+(it.status||'desconhecida');
-  var sits=(it.situacoes||[]).map(function(s){return '<span class="badge-sit">'+_e(s)+'</span>';}).join('');
-  var ano=it.ano?'<span class="card-ano">Ano: '+it.ano+'</span>':'';
-  var obs=it.obs?'<div class="card-obs">'+_e(it.obs)+'</div>':'';
-  return '<div class="card">'
-    +'<div class="card-header"><div class="card-titulo">'+link+'</div>'
-    +'<span class="badge-tipo '+bc+'">'+_e(it.tipo)+'</span></div>'
-    +'<div class="card-assunto">'+_e(it.assunto)+'</div>'
-    +'<div class="card-meta"><span class="badge-status '+sc+'">'+_e(it.status||'desconhecida')+'</span>'
-    +ano+'<div class="sits">'+sits+'</div></div>'
-    +obs+'</div>';
-}
-
-// ---- card Nacional (link externo) ----
-function renderCardNacio(it){
-  var link=it.url
-    ? '<a href="'+_e(it.url)+'" target="_blank" rel="noopener">🔗 '+_e(it.titulo)+'</a>'
-    : '<span>'+_e(it.titulo)+'</span>';
-  var bc=tipoBadgeClass(it.tipo);
-  var sc='bs-'+(it.status||'desconhecida');
-  var ufc=ufBadgeClass(it.uf);
-  var sits=(it.situacoes||[]).map(function(s){return '<span class="badge-sit">'+_e(s)+'</span>';}).join('');
-  var ano=it.ano?'<span class="card-ano">Ano: '+it.ano+'</span>':'';
-  var obs=it.obs?'<div class="card-obs">'+_e(it.obs)+'</div>':'';
-  var dest=it.destaque?' destaque':'';
-  return '<div class="card'+dest+'">'
-    +'<div class="card-header">'
-    +'<span class="badge-uf '+ufc+'">'+_e(it.uf)+'</span>'
-    +'<div class="card-titulo">'+link+'</div>'
-    +'<span class="badge-tipo '+bc+'">'+_e(it.tipo)+'</span></div>'
-    +'<div class="card-assunto">'+_e(it.assunto)+'</div>'
-    +'<div class="card-meta"><span class="badge-status '+sc+'">'+_e(it.status||'desconhecida')+'</span>'
-    +ano+'<div class="sits">'+sits+'</div></div>'
-    +obs+'</div>';
-}
-
-// ---- filtros GDF ----
-function filtrarGDF(){
-  var q=(document.getElementById('g-busca').value||'').toLowerCase();
-  var tipo=document.getElementById('g-tipo').value;
-  var status=document.getElementById('g-status').value;
-  var sit=document.getElementById('g-consulta').value;
-  var res=DGDF.filter(function(it){
-    if(q && (it.titulo+' '+it.assunto+' '+(it.obs||'')).toLowerCase().indexOf(q)<0) return false;
-    if(tipo && it.tipo!==tipo) return false;
-    if(status && it.status!==status) return false;
-    if(sit && (it.situacoes||[]).indexOf(sit)<0) return false;
-    return true;
-  });
-  var el=document.getElementById('g-cards');
-  el.innerHTML=res.length ? res.map(renderCardGDF).join('') : '<div class="no-results">Nenhum documento encontrado.</div>';
-  document.getElementById('g-qtd').textContent=res.length.toLocaleString('pt-BR');
-}
-
-function consultarGDF(){
-  document.getElementById('g-busca').value='';
-  document.getElementById('g-tipo').value='';
-  document.getElementById('g-status').value='';
-  filtrarGDF();
-}
-
-function limparGDF(){
-  document.getElementById('g-busca').value='';
-  document.getElementById('g-tipo').value='';
-  document.getElementById('g-status').value='';
-  document.getElementById('g-consulta').value='';
-  filtrarGDF();
-}
-
-// ---- filtros Nacional ----
-function filtrarNacio(){
-  var q=(document.getElementById('n-busca').value||'').toLowerCase();
-  var uf=document.getElementById('n-uf').value;
-  var tipo=document.getElementById('n-tipo').value;
-  var status=document.getElementById('n-status').value;
-  var sit=document.getElementById('n-sit').value;
-  var res=DNACIO.filter(function(it){
-    if(q && (it.titulo+' '+it.assunto+' '+(it.obs||'')).toLowerCase().indexOf(q)<0) return false;
-    if(uf && it.uf!==uf) return false;
-    if(tipo && it.tipo!==tipo) return false;
-    if(status && it.status!==status) return false;
-    if(sit && (it.situacoes||[]).indexOf(sit)<0) return false;
-    return true;
-  });
-  // destaques primeiro
-  res.sort(function(a,b){return (b.destaque?1:0)-(a.destaque?1:0);});
-  var el=document.getElementById('n-cards');
-  el.innerHTML=res.length ? res.map(renderCardNacio).join('') : '<div class="no-results">Nenhum documento encontrado.</div>';
-  document.getElementById('n-qtd').textContent=res.length.toLocaleString('pt-BR');
-}
-
-function limparNacio(){
-  document.getElementById('n-busca').value='';
-  document.getElementById('n-uf').value='';
-  document.getElementById('n-tipo').value='';
-  document.getElementById('n-status').value='';
-  document.getElementById('n-sit').value='';
-  filtrarNacio();
-}
-
-// ---- troca de aba ----
-function mudarAba(id, btn){
-  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('ativo');});
-  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('ativo');});
-  document.getElementById('pane-'+id).classList.add('ativo');
-  btn.classList.add('ativo');
-}
-
-// ---- init ----
-filtrarGDF();
-filtrarNacio();
-</script>
-</body>
-</html>
+</body></html>
